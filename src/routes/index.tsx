@@ -1,29 +1,156 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ProductGrid } from "@/components/ProductGrid";
+import heroImg from "@/assets/hero-grocery.jpg";
+import { Truck, ShieldCheck, Sprout, PhoneCall, ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "بركة | متجر بقالة أونلاين وتوريد مواد غذائية" },
+      {
+        name: "description",
+        content:
+          "متجر بقالة أونلاين بأجود المنتجات، مع خدمة توريد جملة للمطاعم والفنادق ومتاجر التجزئة في جميع المحافظات.",
+      },
+      { property: "og:title", content: "بركة | متجر بقالة أونلاين وتوريد" },
+      {
+        property: "og:description",
+        content: "تسوّق البقالة أونلاين أو اطلب عرض سعر للتوريد بالجملة.",
+      },
     ],
   }),
-  component: Index,
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const categories = [
+  { name: "زيوت وسمن", emoji: "🫒" },
+  { name: "أرز وحبوب", emoji: "🌾" },
+  { name: "بهارات وتوابل", emoji: "🌶️" },
+  { name: "تمور ومكسرات", emoji: "🌰" },
+  { name: "بقوليات", emoji: "🫘" },
+  { name: "معلبات", emoji: "🥫" },
+];
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="container mx-auto px-4 py-12 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
+          <div className="text-right space-y-6">
+            <span className="inline-block bg-accent/15 text-accent px-3 py-1 rounded-full text-sm font-medium">
+              مصدرك الأول للمواد الغذائية
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-foreground">
+              بقالة طازجة لبيتك،
+              <br />
+              <span className="text-primary">وتوريد موثوق</span> لمشروعك.
+            </h1>
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
+              من قلب المزرعة إلى مطبخك. نوفر أجود المنتجات الغذائية للأسر، والمطاعم، والفنادق،
+              ومتاجر التجزئة بأسعار جملة تنافسية وتوصيل سريع.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+                <Link to="/products">
+                  تسوّق الآن
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/supply">اطلب عرض سعر للتوريد</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-2xl" />
+            <img
+              src={heroImg}
+              alt="مواد غذائية طازجة"
+              width={1600}
+              height={1100}
+              className="relative rounded-3xl shadow-xl object-cover w-full aspect-[4/3]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { icon: Truck, title: "توصيل سريع", desc: "خلال 24 ساعة في المدن الكبرى" },
+            { icon: ShieldCheck, title: "جودة مضمونة", desc: "منتجات معتمدة ومفحوصة" },
+            { icon: Sprout, title: "مصادر طبيعية", desc: "مباشرة من المزارع والموردين" },
+            { icon: PhoneCall, title: "دعم العملاء", desc: "خدمة 7 أيام في الأسبوع" },
+          ].map((f) => (
+            <Card key={f.title} className="p-5 text-right border-border/60">
+              <f.icon className="h-7 w-7 text-primary mb-3" />
+              <h3 className="font-semibold mb-1">{f.title}</h3>
+              <p className="text-sm text-muted-foreground">{f.desc}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="flex items-end justify-between mb-8">
+          <div className="text-right">
+            <h2 className="text-3xl font-bold">تسوّق حسب الفئة</h2>
+            <p className="text-muted-foreground mt-2">كل احتياجات مطبخك في مكان واحد</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
+          {categories.map((c) => (
+            <Link
+              key={c.name}
+              to="/products"
+              className="bg-secondary hover:bg-primary hover:text-primary-foreground transition-colors rounded-2xl p-5 text-center group"
+            >
+              <div className="text-4xl mb-2">{c.emoji}</div>
+              <div className="text-sm font-medium">{c.name}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="flex items-end justify-between mb-8">
+          <div className="text-right">
+            <h2 className="text-3xl font-bold">أحدث المنتجات</h2>
+            <p className="text-muted-foreground mt-2">منتقاة بعناية من أفضل الموردين</p>
+          </div>
+          <Button asChild variant="ghost">
+            <Link to="/products">عرض الكل</Link>
+          </Button>
+        </div>
+        <ProductGrid first={8} />
+      </section>
+
+      {/* Supply CTA */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="rounded-3xl bg-primary text-primary-foreground p-10 md:p-14 grid md:grid-cols-[2fr_1fr] gap-8 items-center">
+          <div className="text-right">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              عندك مطعم، فندق، أو متجر؟
+            </h2>
+            <p className="text-lg opacity-90 leading-relaxed">
+              نوفّر خدمة توريد بالجملة بأسعار خاصة وعقود طويلة الأمد. فريقنا جاهز لتلبية احتياجاتك
+              من البقالة الجافة، الزيوت، البهارات، والمنتجات الموسمية.
+            </p>
+          </div>
+          <div className="flex md:justify-end">
+            <Button asChild size="lg" variant="secondary" className="text-primary">
+              <Link to="/supply">اطلب عرض سعر</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

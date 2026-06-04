@@ -1,0 +1,81 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "تواصل معنا | بركة" },
+      { name: "description", content: "تواصل مع فريق بركة لأي استفسار أو طلب توريد." },
+      { property: "og:title", content: "تواصل معنا | بركة" },
+      { property: "og:description", content: "نحن هنا للإجابة على استفساراتك." },
+    ],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    toast.success("تم إرسال رسالتك بنجاح");
+    (e.target as HTMLFormElement).reset();
+  };
+
+  return (
+    <section className="container mx-auto px-4 py-16">
+      <div className="text-right mb-10">
+        <h1 className="text-4xl md:text-5xl font-bold mb-3">تواصل معنا</h1>
+        <p className="text-muted-foreground text-lg">
+          نسعد بخدمتك، أرسل لنا استفسارك وهنرد عليك في أقرب وقت.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-5 mb-10">
+        {[
+          { icon: Mail, label: "البريد", value: "info@baraka.com" },
+          { icon: Phone, label: "الهاتف", value: "+20 100 000 0000" },
+          { icon: MapPin, label: "العنوان", value: "القاهرة، مصر" },
+        ].map((c) => (
+          <Card key={c.label} className="p-5 flex items-center gap-4 text-right">
+            <div className="h-12 w-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+              <c.icon className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">{c.label}</p>
+              <p className="font-semibold">{c.value}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <Card className="max-w-2xl mx-auto p-6 md:p-10">
+        <form onSubmit={handleSubmit} className="space-y-4 text-right">
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">الاسم</Label>
+              <Input id="name" required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">البريد الإلكتروني</Label>
+              <Input id="email" type="email" required />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="subject">الموضوع</Label>
+            <Input id="subject" required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="message">الرسالة</Label>
+            <Textarea id="message" rows={5} required />
+          </div>
+          <Button type="submit" size="lg">إرسال</Button>
+        </form>
+      </Card>
+    </section>
+  );
+}
