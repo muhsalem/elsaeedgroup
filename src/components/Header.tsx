@@ -1,0 +1,41 @@
+import { Link } from "@tanstack/react-router";
+import { CartDrawer } from "./CartDrawer";
+import { Wheat } from "lucide-react";
+
+const navLinks = [
+  { to: "/", label: "الرئيسية" },
+  { to: "/products", label: "المنتجات" },
+  { to: "/supply", label: "خدمة التوريد" },
+  { to: "/about", label: "من نحن" },
+  { to: "/contact", label: "تواصل معنا" },
+];
+
+export function Header() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <Link to="/" className="flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Wheat className="h-5 w-5" />
+          </span>
+          <span className="font-display text-xl font-bold text-primary">بركة</span>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
+          {navLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="text-foreground/75 hover:text-primary transition-colors"
+              activeProps={{ className: "text-primary" }}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <CartDrawer />
+      </div>
+    </header>
+  );
+}
