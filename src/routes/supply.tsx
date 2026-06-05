@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Building2, FileCheck2, HandshakeIcon, Percent } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/supply")({
   head: () => ({
@@ -29,16 +30,28 @@ export const Route = createFileRoute("/supply")({
 function SupplyPage() {
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const fd = new FormData(form);
     setSubmitting(true);
-    setTimeout(() => {
-      toast.success("تم استلام طلبك", {
-        description: "هيتواصل معاك فريقنا خلال 24 ساعة.",
-      });
-      (e.target as HTMLFormElement).reset();
-      setSubmitting(false);
-    }, 600);
+    const { error } = await supabase.from("supply_requests").insert({
+      company: String(fd.get("company") || ""),
+      contact_name: String(fd.get("name") || ""),
+      phone: String(fd.get("phone") || ""),
+      email: String(fd.get("email") || ""),
+      city: String(fd.get("city") || ""),
+      details: String(fd.get("details") || ""),
+    });
+    setSubmitting(false);
+    if (error) {
+      toast.error("حصل خطأ، حاول مرة تانية", { description: error.message });
+      return;
+    }
+    toast.success("تم استلام طلبك", {
+      description: "هيتواصل معاك فريقنا خلال 24 ساعة.",
+    });
+    form.reset();
   };
 
   return (
@@ -77,28 +90,29 @@ function SupplyPage() {
           <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4 text-right">
             <div className="space-y-2">
               <Label htmlFor="company">اسم المنشأة</Label>
-              <Input id="company" required placeholder="مطعم / فندق / متجر" />
+              <Input id="company" name="company" required placeholder="مطعم / فندق / متجر" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="name">اسم المسؤول</Label>
-              <Input id="name" required placeholder="اسمك الكامل" />
+              <Input id="name" name="name" required placeholder="اسمك الكامل" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">رقم الموبايل</Label>
-              <Input id="phone" type="tel" required placeholder="+20..." />
+              <Input id="phone" name="phone" type="tel" required placeholder="+20..." />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">البريد الإلكتروني</Label>
-              <Input id="email" type="email" required placeholder="example@email.com" />
+              <Input id="email" name="email" type="email" required placeholder="example@email.com" />
             </div>
             <div className="space-y-2 md:col-span-2">
               <Label htmlFor="city">المدينة / المحافظة</Label>
-              <Input id="city" required placeholder="القاهرة، الإسكندرية..." />
+              <Input id="city" name="city" required placeholder="القاهرة، الإسكندرية..." />
             </div>
             <div className="space-y-2 md:col-span-2">
               <Label htmlFor="details">تفاصيل الطلب</Label>
               <Textarea
                 id="details"
+                name="details"
                 required
                 rows={5}
                 placeholder="اذكر المنتجات المطلوبة، الكميات التقريبية، ومدة التوريد المطلوبة."

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -20,10 +22,26 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const fd = new FormData(form);
+    setSubmitting(true);
+    const { error } = await supabase.from("contact_messages").insert({
+      name: String(fd.get("name") || ""),
+      email: String(fd.get("email") || ""),
+      subject: String(fd.get("subject") || ""),
+      message: String(fd.get("message") || ""),
+    });
+    setSubmitting(false);
+    if (error) {
+      toast.error("حصل خطأ، حاول مرة تانية", { description: error.message });
+      return;
+    }
     toast.success("تم إرسال رسالتك بنجاح");
-    (e.target as HTMLFormElement).reset();
+    form.reset();
   };
 
   return (
@@ -58,22 +76,24 @@ function ContactPage() {
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="name">الاسم</Label>
-              <Input id="name" required />
+              <Input id="name" name="name" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">البريد الإلكتروني</Label>
-              <Input id="email" type="email" required />
+              <Input id="email" name="email" type="email" required />
             </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="subject">الموضوع</Label>
-            <Input id="subject" required />
+            <Input id="subject" name="subject" required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="message">الرسالة</Label>
-            <Textarea id="message" rows={5} required />
+            <Textarea id="message" name="message" rows={5} required />
           </div>
-          <Button type="submit" size="lg">إرسال</Button>
+          <Button type="submit" size="lg" disabled={submitting}>
+            {submitting ? "جاري الإرسال..." : "إرسال"}
+          </Button>
         </form>
       </Card>
     </section>
