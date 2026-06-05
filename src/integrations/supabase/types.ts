@@ -14,7 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          status: string
+          subject: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          status?: string
+          subject: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          status?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      supply_requests: {
+        Row: {
+          city: string
+          company: string
+          contact_name: string
+          created_at: string
+          details: string
+          email: string
+          id: string
+          phone: string
+          status: string
+        }
+        Insert: {
+          city: string
+          company: string
+          contact_name: string
+          created_at?: string
+          details: string
+          email: string
+          id?: string
+          phone: string
+          status?: string
+        }
+        Update: {
+          city?: string
+          company?: string
+          contact_name?: string
+          created_at?: string
+          details?: string
+          email?: string
+          id?: string
+          phone?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
