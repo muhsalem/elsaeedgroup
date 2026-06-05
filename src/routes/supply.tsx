@@ -90,28 +90,29 @@ function SupplyPage() {
           <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4 text-right">
             <div className="space-y-2">
               <Label htmlFor="company">اسم المنشأة</Label>
-              <Input id="company" required placeholder="مطعم / فندق / متجر" />
+              <Input id="company" name="company" required placeholder="مطعم / فندق / متجر" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="name">اسم المسؤول</Label>
-              <Input id="name" required placeholder="اسمك الكامل" />
+              <Input id="name" name="name" required placeholder="اسمك الكامل" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">رقم الموبايل</Label>
-              <Input id="phone" type="tel" required placeholder="+20..." />
+              <Input id="phone" name="phone" type="tel" required placeholder="+20..." />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">البريد الإلكتروني</Label>
-              <Input id="email" type="email" required placeholder="example@email.com" />
+              <Input id="email" name="email" type="email" required placeholder="example@email.com" />
             </div>
             <div className="space-y-2 md:col-span-2">
               <Label htmlFor="city">المدينة / المحافظة</Label>
-              <Input id="city" required placeholder="القاهرة، الإسكندرية..." />
+              <Input id="city" name="city" required placeholder="القاهرة، الإسكندرية..." />
             </div>
             <div className="space-y-2 md:col-span-2">
               <Label htmlFor="details">تفاصيل الطلب</Label>
               <Textarea
                 id="details"
+                name="details"
                 required
                 rows={5}
                 placeholder="اذكر المنتجات المطلوبة، الكميات التقريبية، ومدة التوريد المطلوبة."
