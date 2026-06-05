@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Building2, FileCheck2, HandshakeIcon, Percent } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/supply")({
   head: () => ({
@@ -29,16 +30,28 @@ export const Route = createFileRoute("/supply")({
 function SupplyPage() {
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const fd = new FormData(form);
     setSubmitting(true);
-    setTimeout(() => {
-      toast.success("تم استلام طلبك", {
-        description: "هيتواصل معاك فريقنا خلال 24 ساعة.",
-      });
-      (e.target as HTMLFormElement).reset();
-      setSubmitting(false);
-    }, 600);
+    const { error } = await supabase.from("supply_requests").insert({
+      company: String(fd.get("company") || ""),
+      contact_name: String(fd.get("name") || ""),
+      phone: String(fd.get("phone") || ""),
+      email: String(fd.get("email") || ""),
+      city: String(fd.get("city") || ""),
+      details: String(fd.get("details") || ""),
+    });
+    setSubmitting(false);
+    if (error) {
+      toast.error("حصل خطأ، حاول مرة تانية", { description: error.message });
+      return;
+    }
+    toast.success("تم استلام طلبك", {
+      description: "هيتواصل معاك فريقنا خلال 24 ساعة.",
+    });
+    form.reset();
   };
 
   return (
