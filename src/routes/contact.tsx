@@ -76,22 +76,24 @@ function ContactPage() {
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="name">الاسم</Label>
-              <Input id="name" required />
+              <Input id="name" name="name" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">البريد الإلكتروني</Label>
-              <Input id="email" type="email" required />
+              <Input id="email" name="email" type="email" required />
             </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="subject">الموضوع</Label>
-            <Input id="subject" required />
+            <Input id="subject" name="subject" required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="message">الرسالة</Label>
-            <Textarea id="message" rows={5} required />
+            <Textarea id="message" name="message" rows={5} required />
           </div>
-          <Button type="submit" size="lg">إرسال</Button>
+          <Button type="submit" size="lg" disabled={submitting}>
+            {submitting ? "جاري الإرسال..." : "إرسال"}
+          </Button>
         </form>
       </Card>
     </section>
