@@ -15,6 +15,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { useCartSync } from "@/hooks/useCartSync";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 function NotFoundComponent() {
   return (
@@ -133,6 +134,7 @@ function AppLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
       <Toaster position="top-center" />
     </div>
   );
