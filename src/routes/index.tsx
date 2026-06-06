@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ProductGrid } from "@/components/ProductGrid";
 import heroImg from "@/assets/hero-grocery.jpg";
+import { TrustBadges } from "@/components/TrustBadges";
 import { Truck, ShieldCheck, Sprout, PhoneCall, ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -77,6 +78,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <TrustBadges />
 
       {/* Features */}
       <section className="container mx-auto px-4 py-12">

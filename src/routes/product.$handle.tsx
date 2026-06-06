@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Loader2, Plus, Minus, ArrowRight } from "lucide-react";
+import { Loader2, Plus, Minus, ArrowRight, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import {
   storefrontApiRequest,
   PRODUCT_BY_HANDLE_QUERY,
@@ -113,6 +113,21 @@ function ProductPage() {
           >
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "أضف إلى السلة"}
           </Button>
+
+          <div className="mt-6 rounded-2xl border border-border bg-secondary/30 p-4 space-y-3 text-sm">
+            <div className="flex items-center gap-3">
+              <Truck className="h-5 w-5 text-primary shrink-0" />
+              <span>توصيل خلال <strong>1-3 أيام عمل</strong> — شحن مجاني للطلبات فوق 500 ج.م</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
+              <span>دفع آمن: بطاقة، محفظة إلكترونية، أو عند الاستلام</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <RotateCcw className="h-5 w-5 text-primary shrink-0" />
+              <span>استبدال أو استرجاع خلال 48 ساعة من الاستلام</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
