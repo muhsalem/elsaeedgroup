@@ -26,11 +26,12 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">للشركات</h4>
+          <h4 className="font-semibold mb-3">معلومات قانونية</h4>
           <ul className="space-y-2 text-muted-foreground">
-            <li>توريد جملة للمطاعم والفنادق</li>
-            <li>أسعار خاصة لمتاجر التجزئة</li>
-            <li>عقود توريد سنوية</li>
+            <li><Link to="/shipping" className="hover:text-primary">سياسة الشحن</Link></li>
+            <li><Link to="/returns" className="hover:text-primary">الاسترجاع والاستبدال</Link></li>
+            <li><Link to="/privacy" className="hover:text-primary">سياسة الخصوصية</Link></li>
+            <li><Link to="/terms" className="hover:text-primary">شروط الاستخدام</Link></li>
           </ul>
         </div>
         <div>
