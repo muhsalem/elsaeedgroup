@@ -9,16 +9,16 @@ import { Truck, ShieldCheck, Sprout, PhoneCall, ArrowLeft } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "بركة | متجر بقالة أونلاين وتوريد مواد غذائية" },
+      { title: "بركة | عربية طعام متنقلة · متجر أونلاين · توريد" },
       {
         name: "description",
         content:
-          "متجر بقالة أونلاين بأجود المنتجات، مع خدمة توريد جملة للمطاعم والفنادق ومتاجر التجزئة في جميع المحافظات.",
+          "عربية طعام متنقلة تقدم طاسات جبنة ساخنة، متجر بقالة أونلاين، وتوريد جملة للمطاعم والمؤسسات.",
       },
-      { property: "og:title", content: "بركة | متجر بقالة أونلاين وتوريد" },
+      { property: "og:title", content: "بركة | عربية طعام متنقلة · متجر أونلاين · توريد" },
       {
         property: "og:description",
-        content: "تسوّق البقالة أونلاين أو اطلب عرض سعر للتوريد بالجملة.",
+        content: "ثلاث تجارب في علامة واحدة: عربية متنقلة، أونلاين، وتوريد بالجملة.",
       },
     ],
   }),
@@ -42,16 +42,16 @@ function Home() {
         <div className="container mx-auto px-4 py-12 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="text-right space-y-6">
             <span className="inline-block bg-accent/15 text-accent px-3 py-1 rounded-full text-sm font-medium">
-              مصدرك الأول للمواد الغذائية
+              عربية طعام متنقلة · متجر أونلاين · توريد شركات
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-foreground">
-              بقالة طازجة لبيتك،
+              من العربية لمطبخك،
               <br />
-              <span className="text-primary">وتوريد موثوق</span> لمشروعك.
+              <span className="text-primary">وبالأونلاين والتوريد</span> لكل مشروع.
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-              من قلب المزرعة إلى مطبخك. نوفر أجود المنتجات الغذائية للأسر، والمطاعم، والفنادق،
-              ومتاجر التجزئة بأسعار جملة تنافسية وتوصيل سريع.
+              بركة نوصلك بثلاث تجارب: طاسات جبنة ساخنة من عربيتنا المتنقلة، تسوق البقالة أونلاين،
+              وتوريد جملة للمطاعم والفنادق والمؤسسات — كلها بجودة واحدة وثقة.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
@@ -79,6 +79,27 @@ function Home() {
         </div>
       </section>
       <TrustBadges />
+
+      {/* Business Lines */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="text-right mb-8">
+          <h2 className="text-3xl font-bold">ثلاثة خطوط لخدمتك</h2>
+          <p className="text-muted-foreground mt-2">اختبر بركة بالطريقة اللي تناسبك</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-4">
+          {[
+            { emoji: "🚚", title: "عربية طعام متنقلة", desc: "طاسات جبنة ساخنة ومنتجات شهية تصلك في أحداثك، الفعاليات، والأحياء." },
+            { emoji: "🛒", title: "متجر أونلاين", desc: "تسوّق البقالة والزيوت والبهارات والتمور من بيتك ونوصلها لبابك." },
+            { emoji: "🏢", title: "توريد الشركات", desc: "عقود جملة مرنة للمطاعم، الفنادق، الكافيهات، والسوبر ماركت." },
+          ].map((l) => (
+            <Card key={l.title} className="p-6 text-right border-border/60 hover:border-primary/40 transition-colors">
+              <div className="text-4xl mb-3">{l.emoji}</div>
+              <h3 className="font-semibold text-lg mb-2">{l.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{l.desc}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
 
       {/* Features */}
       <section className="container mx-auto px-4 py-12">
