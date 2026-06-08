@@ -42,16 +42,16 @@ function Home() {
         <div className="container mx-auto px-4 py-12 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="text-right space-y-6">
             <span className="inline-block bg-accent/15 text-accent px-3 py-1 rounded-full text-sm font-medium">
-              مصدرك الأول للمواد الغذائية
+              عربية طعام متنقلة · متجر أونلاين · توريد شركات
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-foreground">
-              بقالة طازجة لبيتك،
+              من العربية لمطبخك،
               <br />
-              <span className="text-primary">وتوريد موثوق</span> لمشروعك.
+              <span className="text-primary">وبالأونلاين والتوريد</span> لكل مشروع.
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-              من قلب المزرعة إلى مطبخك. نوفر أجود المنتجات الغذائية للأسر، والمطاعم، والفنادق،
-              ومتاجر التجزئة بأسعار جملة تنافسية وتوصيل سريع.
+              بركة نوصلك بثلاث تجارب: طاسات جبنة ساخنة من عربيتنا المتنقلة، تسوق البقالة أونلاين،
+              وتوريد جملة للمطاعم والفنادق والمؤسسات — كلها بجودة واحدة وثقة.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
