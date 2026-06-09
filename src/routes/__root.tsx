@@ -104,6 +104,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "بركة للمواد الغذائية",
+          description:
+            "شركة مواد غذائية تقدم ثلاث خدمات: عربية طعام متنقلة، متجر أونلاين، وتوريد جملة للشركات.",
+          areaServed: "EG",
+          address: { "@type": "PostalAddress", addressLocality: "القاهرة", addressCountry: "EG" },
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
