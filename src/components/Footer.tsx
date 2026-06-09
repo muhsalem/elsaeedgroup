@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Wheat } from "lucide-react";
+import { SITE } from "@/lib/site-config";
 
 export function Footer() {
   return (
@@ -30,6 +31,7 @@ export function Footer() {
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/shipping" className="hover:text-primary">سياسة الشحن</Link></li>
             <li><Link to="/returns" className="hover:text-primary">الاسترجاع والاستبدال</Link></li>
+            <li><Link to="/faq" className="hover:text-primary">الأسئلة الشائعة</Link></li>
             <li><Link to="/privacy" className="hover:text-primary">سياسة الخصوصية</Link></li>
             <li><Link to="/terms" className="hover:text-primary">شروط الاستخدام</Link></li>
           </ul>
@@ -37,9 +39,9 @@ export function Footer() {
         <div>
           <h4 className="font-semibold mb-3">تواصل معنا</h4>
           <ul className="space-y-2 text-muted-foreground">
-            <li>info@baraka.com</li>
-            <li>+20 100 000 0000</li>
-            <li>القاهرة، مصر</li>
+            <li>{SITE.email}</li>
+            <li dir="ltr" className="text-right">{SITE.phoneDisplay}</li>
+            <li>{SITE.address}</li>
           </ul>
         </div>
       </div>

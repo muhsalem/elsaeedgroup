@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { SITE } from "@/lib/site-config";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -55,9 +56,9 @@ function ContactPage() {
 
       <div className="grid md:grid-cols-3 gap-5 mb-10">
         {[
-          { icon: Mail, label: "البريد", value: "info@baraka.com" },
-          { icon: Phone, label: "الهاتف", value: "+20 100 000 0000" },
-          { icon: MapPin, label: "العنوان", value: "القاهرة، مصر" },
+          { icon: Mail, label: "البريد", value: SITE.email },
+          { icon: Phone, label: "الهاتف", value: SITE.phoneDisplay },
+          { icon: MapPin, label: "العنوان", value: SITE.address },
         ].map((c) => (
           <Card key={c.label} className="p-5 flex items-center gap-4 text-right">
             <div className="h-12 w-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
