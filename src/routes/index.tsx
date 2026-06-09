@@ -155,6 +155,28 @@ function Home() {
         <ProductGrid first={8} />
       </section>
 
+      {/* Testimonials */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="text-right mb-8">
+          <h2 className="text-3xl font-bold">آراء عملائنا</h2>
+          <p className="text-muted-foreground mt-2">ثقة بُنيت بالجودة والالتزام</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-4">
+          {[
+            { name: "أحمد م.", role: "صاحب مطعم", text: "بركة موردنا الأساسي للزيوت والبهارات من سنة. جودة ثابتة والتسليم في موعده دايماً." },
+            { name: "سارة ع.", role: "ربة منزل", text: "بطلب أونلاين كل أسبوع، التغليف ممتاز والتمور والمكسرات طازة جداً." },
+            { name: "محمد ك.", role: "مدير كافيه", text: "العقد السنوي وفّر علينا وقت ومجهود، وفريق التوريد متعاون جداً في أي طلب طارئ." },
+          ].map((t) => (
+            <Card key={t.name} className="p-6 text-right border-border/60">
+              <div className="text-2xl text-primary mb-2">“</div>
+              <p className="text-sm leading-relaxed text-muted-foreground mb-4">{t.text}</p>
+              <div className="font-semibold">{t.name}</div>
+              <div className="text-xs text-muted-foreground">{t.role}</div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       {/* Supply CTA */}
       <section className="container mx-auto px-4 py-12">
         <div className="rounded-3xl bg-primary text-primary-foreground p-10 md:p-14 grid md:grid-cols-[2fr_1fr] gap-8 items-center">
