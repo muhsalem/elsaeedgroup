@@ -7,6 +7,7 @@ const navLinks = [
   { to: "/products", label: "المنتجات" },
   { to: "/supply", label: "خدمة التوريد" },
   { to: "/about", label: "من نحن" },
+  { to: "/faq", label: "الأسئلة" },
   { to: "/contact", label: "تواصل معنا" },
 ];
 

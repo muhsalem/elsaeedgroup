@@ -8,7 +8,9 @@ export const Route = createFileRoute("/products")({
       { name: "description", content: "تصفح كامل تشكيلتنا من المواد الغذائية الطازجة والجافة." },
       { property: "og:title", content: "المنتجات | بركة" },
       { property: "og:description", content: "تشكيلة كاملة من البقالة الجافة والطازجة." },
+      { property: "og:url", content: "/products" },
     ],
+    links: [{ rel: "canonical", href: "/products" }],
   }),
   component: ProductsPage,
 });
@@ -16,13 +18,15 @@ export const Route = createFileRoute("/products")({
 function ProductsPage() {
   return (
     <section className="container mx-auto px-4 py-12">
-      <div className="text-right mb-10">
-        <h1 className="text-4xl font-bold mb-2">كل المنتجات</h1>
-        <p className="text-muted-foreground">
-          اختر من تشكيلة واسعة من البقالة، الزيوت، البهارات، والحبوب.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div className="text-right">
+          <h1 className="text-4xl font-bold mb-2">كل المنتجات</h1>
+          <p className="text-muted-foreground">
+            اختر من تشكيلة واسعة من البقالة، الزيوت، البهارات، والحبوب.
+          </p>
+        </div>
       </div>
-      <ProductGrid first={48} />
+      <ProductGrid first={48} showSearch />
     </section>
   );
 }
