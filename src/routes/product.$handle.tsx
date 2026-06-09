@@ -2,15 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Loader2, Plus, Minus, ArrowRight, Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { Loader2, Plus, Minus, ChevronLeft, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import {
   storefrontApiRequest,
   PRODUCT_BY_HANDLE_QUERY,
 } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
+import { SITE } from "@/lib/site-config";
 
 export const Route = createFileRoute("/product/$handle")({
   component: ProductPage,
+  head: ({ params }) => ({
+    meta: [
+      { title: `${params.handle} | بركة` },
+      { property: "og:type", content: "product" },
+      { property: "og:url", content: `/product/${params.handle}` },
+    ],
+    links: [{ rel: "canonical", href: `/product/${params.handle}` }],
+  }),
 });
 
 function ProductPage() {
@@ -50,6 +59,24 @@ function ProductPage() {
   const variant = data.variants.edges[0]?.node;
   const price = data.priceRange.minVariantPrice;
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: data.title,
+    description: data.description || undefined,
+    image: image?.url ? [image.url] : undefined,
+    brand: { "@type": "Brand", name: SITE.name },
+    offers: {
+      "@type": "Offer",
+      price: price.amount,
+      priceCurrency: price.currencyCode,
+      availability: variant?.availableForSale
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+      url: `${SITE.url}/product/${handle}`,
+    },
+  };
+
   const handleAdd = async () => {
     if (!variant) return;
     await addItem({
@@ -64,13 +91,19 @@ function ProductPage() {
 
   return (
     <section className="container mx-auto px-4 py-12">
-      <Link
-        to="/products"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6"
-      >
-        <ArrowRight className="h-4 w-4" />
-        كل المنتجات
-      </Link>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <nav aria-label="مسار التصفح" className="text-sm text-muted-foreground mb-6">
+        <ol className="flex items-center gap-1 flex-wrap">
+          <li><Link to="/" className="hover:text-primary">الرئيسية</Link></li>
+          <ChevronLeft className="h-3 w-3" />
+          <li><Link to="/products" className="hover:text-primary">المنتجات</Link></li>
+          <ChevronLeft className="h-3 w-3" />
+          <li className="text-foreground line-clamp-1">{data.title}</li>
+        </ol>
+      </nav>
 
       <div className="grid md:grid-cols-2 gap-10">
         <div className="rounded-2xl overflow-hidden bg-secondary aspect-square">

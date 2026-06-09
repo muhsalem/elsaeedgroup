@@ -1,11 +1,9 @@
-const WHATSAPP_NUMBER = "201000000000"; // بدون + وبدون 00
-const DEFAULT_MESSAGE = "مرحباً، أريد الاستفسار عن منتجاتكم";
+import { whatsappLink } from "@/lib/site-config";
 
 export function WhatsAppButton() {
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
   return (
     <a
-      href={href}
+      href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="تواصل عبر واتساب"
