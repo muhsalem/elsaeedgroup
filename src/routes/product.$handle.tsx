@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, Plus, Minus, ChevronLeft, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import {
   storefrontApiRequest,
@@ -163,6 +164,36 @@ function ProductPage() {
           </div>
         </div>
       </div>
+
+      <Tabs defaultValue="details" className="mt-12" dir="rtl">
+        <TabsList className="w-full justify-start flex-wrap h-auto">
+          <TabsTrigger value="details">التفاصيل</TabsTrigger>
+          <TabsTrigger value="storage">التخزين والصلاحية</TabsTrigger>
+          <TabsTrigger value="quality">الجودة والسلامة</TabsTrigger>
+        </TabsList>
+        <TabsContent value="details" className="text-right space-y-3 pt-4">
+          <p className="leading-relaxed whitespace-pre-line text-muted-foreground">
+            {data.description || "—"}
+          </p>
+          <p className="text-sm">
+            المكونات والقيمة الغذائية وبلد المنشأ مطبوعة بالتفصيل على العبوة. لأي استفسار عن منتج بعينه تواصل معنا على واتساب.
+          </p>
+        </TabsContent>
+        <TabsContent value="storage" className="text-right pt-4">
+          <ul className="list-disc pr-5 space-y-2 text-muted-foreground">
+            <li>يُحفظ في مكان جاف وبارد بعيداً عن أشعة الشمس المباشرة.</li>
+            <li>يُغلق جيداً بعد الفتح، ويفضّل نقله لعبوة محكمة.</li>
+            <li>تاريخ الإنتاج والصلاحية مدوّنان على العبوة، ونرسل دائماً أحدث تشغيلة متاحة.</li>
+          </ul>
+        </TabsContent>
+        <TabsContent value="quality" className="text-right pt-4">
+          <ul className="list-disc pr-5 space-y-2 text-muted-foreground">
+            <li>منتجات مطابقة للمواصفات المصرية ومن موردين معتمدين.</li>
+            <li>قد يحتوي على آثار من مسببات الحساسية (قمح، مكسرات، سمسم، ألبان) — راجع العبوة.</li>
+            <li>نقل وتخزين في ظروف صحية للحفاظ على الجودة حتى باب بيتك.</li>
+          </ul>
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }
