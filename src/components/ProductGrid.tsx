@@ -15,14 +15,22 @@ export function ProductGrid({ first = 12, showSearch = false }: { first?: number
     },
   });
 
+  const [sort, setSort] = useState("default");
+  const [stockOnly, setStockOnly] = useState(false);
+
   const filtered = useMemo(() => {
     if (!data) return [];
     const term = q.trim().toLowerCase();
-    if (!term) return data;
-    return data.filter((p) =>
-      `${p.node.title} ${p.node.description}`.toLowerCase().includes(term),
-    );
-  }, [data, q]);
+    let list = term
+      ? data.filter((p) => `${p.node.title} ${p.node.description}`.toLowerCase().includes(term))
+      : [...data];
+    if (stockOnly) list = list.filter((p) => p.node.variants.edges.some((v) => v.node.availableForSale));
+    const price = (p: ShopifyProduct) => parseFloat(p.node.priceRange.minVariantPrice.amount);
+    if (sort === "price-asc") list.sort((a, b) => price(a) - price(b));
+    if (sort === "price-desc") list.sort((a, b) => price(b) - price(a));
+    if (sort === "name") list.sort((a, b) => a.node.title.localeCompare(b.node.title, "ar"));
+    return list;
+  }, [data, q, sort, stockOnly]);
 
   if (isLoading) {
     return (
@@ -47,14 +55,33 @@ export function ProductGrid({ first = 12, showSearch = false }: { first?: number
   return (
     <div className="space-y-6">
       {showSearch && (
-        <div className="relative max-w-md ms-auto">
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="ابحث في المنتجات..."
-            className="pr-10 text-right"
-          />
+        <div className="flex flex-wrap items-center gap-3 justify-between">
+          <div className="relative flex-1 min-w-[220px] max-w-md">
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="ابحث في المنتجات..."
+              className="pr-10 text-right"
+            />
+          </div>
+          <div className="flex items-center gap-3 flex-wrap">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={stockOnly} onChange={(e) => setStockOnly(e.target.checked)} />
+              المتوفر فقط
+            </label>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+              aria-label="ترتيب المنتجات"
+            >
+              <option value="default">الترتيب الافتراضي</option>
+              <option value="price-asc">السعر: من الأقل</option>
+              <option value="price-desc">السعر: من الأعلى</option>
+              <option value="name">الاسم</option>
+            </select>
+          </div>
         </div>
       )}
       {filtered.length === 0 ? (

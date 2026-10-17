@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CartDrawer } from "./CartDrawer";
+import { AccountButton } from "./AccountButton";
 import { Wheat } from "lucide-react";
 
 const navLinks = [
@@ -35,7 +36,10 @@ export function Header() {
           ))}
         </nav>
 
-        <CartDrawer />
+        <div className="flex items-center gap-2">
+          <AccountButton />
+          <CartDrawer />
+        </div>
       </div>
     </header>
   );
