@@ -9,5 +9,11 @@ export const SITE = {
   url: "https://baraka-food.com", // سيتم تحديثه بعد ربط الدومين
 };
 
+// مشاريع بركة الشقيقة — ضع رابط كل موقع بعد نشره
+export const SISTER_BRANDS = {
+  sofra: { name: "سُفرة", url: "" },
+  dukkan: { name: "دكان الجبنة", url: "" },
+};
+
 export const whatsappLink = (msg = "مرحباً، أريد الاستفسار عن منتجاتكم") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
