@@ -5,6 +5,9 @@ import { ProductGrid } from "@/components/ProductGrid";
 import heroImg from "@/assets/hero-grocery.jpg";
 import { TrustBadges } from "@/components/TrustBadges";
 import { Truck, ShieldCheck, Sprout, PhoneCall, ArrowLeft } from "lucide-react";
+import { SISTER_BRANDS } from "@/lib/site-config";
+import sofraHero from "@/assets/sofra-hero.jpg.asset.json";
+import dukkanHero from "@/assets/dukkan-hero.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -100,6 +103,40 @@ function Home() {
           ))}
         </div>
       </section>
+
+      {/* Sister brands */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="text-right mb-8">
+          <h2 className="text-3xl font-bold">علامات من عائلة بركة</h2>
+          <p className="text-muted-foreground mt-2">مشروعين متخصصين بنفس الجودة والثقة</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {[
+            { ...SISTER_BRANDS.sofra, img: sofraHero.url, tag: "صناديق وجبات", desc: "صناديق وجبات مصرية بمقادير مظبوطة ووصفات سهلة — اطبخ من غير ما تحتار." },
+            { ...SISTER_BRANDS.dukkan, img: dukkanHero.url, tag: "متجر جبن متخصص", desc: "أجود أنواع الجبن والزيتون ومنتجات الفطار لحد باب بيتك." },
+          ].map((b) => {
+            const inner = (
+              <Card className="overflow-hidden text-right border-border/60 hover:border-primary/40 transition-colors h-full">
+                <img src={b.img} alt={b.name} loading="lazy" className="w-full aspect-[16/9] object-cover" />
+                <div className="p-6">
+                  <span className="text-xs bg-accent/15 text-accent px-2 py-1 rounded-full">{b.tag}</span>
+                  <h3 className="font-bold text-2xl mt-3 mb-2">{b.name}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{b.desc}</p>
+                  <span className="inline-flex items-center gap-1 text-primary font-medium text-sm">
+                    {b.url ? <>زور الموقع <ArrowLeft className="h-4 w-4" /></> : "قريباً"}
+                  </span>
+                </div>
+              </Card>
+            );
+            return b.url ? (
+              <a key={b.name} href={b.url} target="_blank" rel="noopener noreferrer">{inner}</a>
+            ) : (
+              <div key={b.name}>{inner}</div>
+            );
+          })}
+        </div>
+      </section>
+
 
       {/* Features */}
       <section className="container mx-auto px-4 py-12">
