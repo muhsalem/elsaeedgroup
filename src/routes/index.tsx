@@ -8,6 +8,7 @@ import { Truck, ShieldCheck, Sprout, PhoneCall, ArrowLeft } from "lucide-react";
 import { SISTER_BRANDS } from "@/lib/site-config";
 import sofraHero from "@/assets/sofra-hero.jpg.asset.json";
 import dukkanHero from "@/assets/dukkan-hero.jpg.asset.json";
+import taasatHero from "@/assets/taasat-hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -108,12 +109,13 @@ function Home() {
       <section className="container mx-auto px-4 py-12">
         <div className="text-right mb-8">
           <h2 className="text-3xl font-bold">علامات من عائلة بركة</h2>
-          <p className="text-muted-foreground mt-2">مشروعين متخصصين بنفس الجودة والثقة</p>
+          <p className="text-muted-foreground mt-2">ثلاثة مشاريع متخصصة بنفس الجودة والثقة</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {[
             { ...SISTER_BRANDS.sofra, img: sofraHero.url, tag: "صناديق وجبات", desc: "صناديق وجبات مصرية بمقادير مظبوطة ووصفات سهلة — اطبخ من غير ما تحتار." },
             { ...SISTER_BRANDS.dukkan, img: dukkanHero.url, tag: "متجر جبن متخصص", desc: "أجود أنواع الجبن والزيتون ومنتجات الفطار لحد باب بيتك." },
+            { ...SISTER_BRANDS.taasat, img: taasatHero, tag: "مطعم طاسات جبنة", desc: "مطعم متخصص في طاسات الجبنة الساخنة — طاسة طازة على نار هادية وعيش محمّص طازة." },
           ].map((b) => {
             const inner = (
               <Card className="overflow-hidden text-right border-border/60 hover:border-primary/40 transition-colors h-full">
