@@ -14,6 +14,7 @@ export const SISTER_BRANDS = {
   sofra: { name: "طبخة", url: "" },
   dukkan: { name: "دكان الجبنة", url: "" },
   taasat: { name: "مطعم بالجبنة", url: "" },
+  baqala: { name: "بقالة السعيد", url: "" },
 };
 
 export const whatsappLink = (msg = "مرحباً، أريد الاستفسار عن منتجاتكم") =>
