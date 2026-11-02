@@ -8,6 +8,13 @@
       "when": 1792233349354,
       "tag": "0000_profiles_roles_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793609678220,
+      "tag": "0001_shopping_ai_access_state",
+      "breakpoints": true
     }
   ]
 }
