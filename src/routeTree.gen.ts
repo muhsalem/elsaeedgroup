@@ -19,6 +19,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
+import { Route as ShoppingListRouteImport } from './routes/shopping-list'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupplyRouteImport } from './routes/supply'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -76,6 +77,11 @@ const ShippingRoute = ShippingRouteImport.update({
   path: '/shipping',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShoppingListRoute = ShoppingListRouteImport.update({
+  id: '/shopping-list',
+  path: '/shopping-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
   '/terms': typeof TermsRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
   '/terms': typeof TermsRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
   '/terms': typeof TermsRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/returns'
     | '/shipping'
+    | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
     | '/terms'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/returns'
     | '/shipping'
+    | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
     | '/terms'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/products'
     | '/returns'
     | '/shipping'
+    | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
     | '/terms'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
+  ShoppingListRoute: typeof ShoppingListRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupplyRoute: typeof SupplyRoute
   TermsRoute: typeof TermsRoute
@@ -316,6 +329,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShippingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shopping-list': {
+      id: '/shopping-list'
+      path: '/shopping-list'
+      fullPath: '/shopping-list'
+      preLoaderRoute: typeof ShoppingListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -392,6 +412,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
+  ShoppingListRoute: ShoppingListRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupplyRoute: SupplyRoute,
   TermsRoute: TermsRoute,
