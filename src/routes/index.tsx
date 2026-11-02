@@ -20,6 +20,8 @@ export const Route = createFileRoute("/")({
           "عربية طعام متنقلة تقدم طاسات جبنة ساخنة، متجر بقالة أونلاين، وتوريد جملة للمطاعم والمؤسسات.",
       },
       { property: "og:title", content: "بركة | عربية طعام متنقلة · متجر أونلاين · توريد" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "ثلاث تجارب في علامة واحدة: عربية متنقلة، أونلاين، وتوريد بالجملة.",
@@ -66,6 +68,9 @@ function Home() {
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link to="/supply">اطلب عرض سعر للتوريد</Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <Link to="/shopping-list">قائمة التسوق الذكية</Link>
               </Button>
             </div>
           </div>

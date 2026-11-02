@@ -19,11 +19,13 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
+import { Route as ShoppingListRouteImport } from './routes/shopping-list'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupplyRouteImport } from './routes/supply'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiShoppingListRouteImport } from './routes/api/shopping-list'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 
 const IndexRoute = IndexRouteImport.update({
@@ -75,6 +77,11 @@ const ShippingRoute = ShippingRouteImport.update({
   path: '/shipping',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShoppingListRoute = ShoppingListRouteImport.update({
+  id: '/shopping-list',
+  path: '/shopping-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -100,6 +107,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiShoppingListRoute = ApiShoppingListRouteImport.update({
+  id: '/api/shopping-list',
+  path: '/api/shopping-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductHandleRoute = ProductHandleRouteImport.update({
   id: '/product/$handle',
   path: '/product/$handle',
@@ -116,11 +128,13 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/shopping-list': typeof ApiShoppingListRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesByTo {
@@ -133,11 +147,13 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/shopping-list': typeof ApiShoppingListRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesById {
@@ -152,11 +168,13 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/api/shopping-list': typeof ApiShoppingListRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRouteTypes {
@@ -171,11 +189,13 @@ export interface FileRouteTypes {
     | '/products'
     | '/returns'
     | '/shipping'
+    | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
     | '/terms'
     | '/account'
     | '/admin'
+    | '/api/shopping-list'
     | '/product/$handle'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -188,11 +208,13 @@ export interface FileRouteTypes {
     | '/products'
     | '/returns'
     | '/shipping'
+    | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
     | '/terms'
     | '/account'
     | '/admin'
+    | '/api/shopping-list'
     | '/product/$handle'
   id:
     | '__root__'
@@ -206,11 +228,13 @@ export interface FileRouteTypes {
     | '/products'
     | '/returns'
     | '/shipping'
+    | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
     | '/terms'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/api/shopping-list'
     | '/product/$handle'
   fileRoutesById: FileRoutesById
 }
@@ -225,9 +249,11 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
+  ShoppingListRoute: typeof ShoppingListRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupplyRoute: typeof SupplyRoute
   TermsRoute: typeof TermsRoute
+  ApiShoppingListRoute: typeof ApiShoppingListRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
 
@@ -303,6 +329,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShippingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shopping-list': {
+      id: '/shopping-list'
+      path: '/shopping-list'
+      fullPath: '/shopping-list'
+      preLoaderRoute: typeof ShoppingListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -338,6 +371,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/shopping-list': {
+      id: '/api/shopping-list'
+      path: '/api/shopping-list'
+      fullPath: '/api/shopping-list'
+      preLoaderRoute: typeof ApiShoppingListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$handle': {
       id: '/product/$handle'
       path: '/product/$handle'
@@ -372,9 +412,11 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
+  ShoppingListRoute: ShoppingListRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupplyRoute: SupplyRoute,
   TermsRoute: TermsRoute,
+  ApiShoppingListRoute: ApiShoppingListRoute,
   ProductHandleRoute: ProductHandleRoute,
 }
 export const routeTree = rootRouteImport

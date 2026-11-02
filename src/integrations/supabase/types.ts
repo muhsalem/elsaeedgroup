@@ -74,6 +74,27 @@ export type Database = {
         }
         Relationships: []
       }
+      shopping_ai_access_state: {
+        Row: {
+          blocked: boolean
+          message: string
+          model: string
+          updated_at: string
+        }
+        Insert: {
+          blocked?: boolean
+          message: string
+          model: string
+          updated_at?: string
+        }
+        Update: {
+          blocked?: boolean
+          message?: string
+          model?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       supply_requests: {
         Row: {
           city: string
