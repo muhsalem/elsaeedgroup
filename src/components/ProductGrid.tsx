@@ -2,15 +2,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { ProductCard } from "./ProductCard";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { storefrontApiRequest, PRODUCTS_QUERY, type ShopifyProduct } from "@/lib/shopify";
 import { Loader2, PackageOpen, Search } from "lucide-react";
 
 export function ProductGrid({ first = 12, showSearch = false }: { first?: number; showSearch?: boolean }) {
   const [q, setQ] = useState("");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["products", first],
     queryFn: async () => {
       const res = await storefrontApiRequest(PRODUCTS_QUERY, { first, query: null });
+      if (!res) throw new Error("Catalog unavailable");
       return (res?.data?.products?.edges ?? []) as ShopifyProduct[];
     },
   });
@@ -40,13 +42,20 @@ export function ProductGrid({ first = 12, showSearch = false }: { first?: number
     );
   }
 
+  if (isError) return <div role="alert" className="text-center py-12 space-y-4 border-y border-border">
+    <PackageOpen className="h-10 w-10 mx-auto text-muted-foreground" />
+    <p className="font-semibold">الكتالوج غير متاح حاليًا</p>
+    <p className="text-sm text-muted-foreground">تعذر تحميل المنتجات والأسعار. حاول مرة أخرى لاحقًا.</p>
+    <Button variant="outline" onClick={() => refetch()}>إعادة المحاولة</Button>
+  </div>;
+
   if (!data || data.length === 0) {
     return (
       <div className="text-center py-16 border border-dashed border-border rounded-2xl bg-secondary/40">
         <PackageOpen className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
         <p className="text-lg font-semibold mb-1">لا توجد منتجات بعد</p>
         <p className="text-muted-foreground text-sm">
-          أخبر فريقنا في الشات بالمنتجات التي تريد إضافتها وسعرها.
+          لا توجد منتجات متاحة للعرض حاليًا.
         </p>
       </div>
     );

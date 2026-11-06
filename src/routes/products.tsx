@@ -9,6 +9,8 @@ export const Route = createFileRoute("/products")({
       { property: "og:title", content: "المنتجات | بركة" },
       { property: "og:description", content: "تشكيلة كاملة من البقالة الجافة والطازجة." },
       { property: "og:url", content: "/products" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/products" }],
   }),
