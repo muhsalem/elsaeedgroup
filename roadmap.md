@@ -1,4 +1,6 @@
 # Smart shopping list
+- [x] Add budget/preferences recommendations and test catalog-only selections, totals and budget limits.
+- [ ] Verify a real AI budget recommendation: blocked by unavailable Shopify catalog and no registered auth user; requires store activation and user signup/sign-in.
 - [x] Add a dedicated Baqala Al Saeed catalog, link it from home, and clarify real Shopify checkout steps.
 - [ ] Verify real product additions and hosted checkout after the connected Shopify store's billing is activated (currently returns Payment required / Unavailable Shop).
 - [x] Update and verify the wholesale form with contact information and explicit product quantities.

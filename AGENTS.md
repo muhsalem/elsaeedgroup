@@ -3,3 +3,4 @@
 - Keep shopping-list validation and schemas in a client-safe module; validate requests and AI output independently to prevent invalid quantities entering editable lists.
 - Wholesale requests use a shared validation schema and a public insert-only server function; serialize requested items into existing request details so the admin inbox retains all quantities without changing historical records.
 - The Baqala storefront reuses the connected Shopify catalog and cart; delivery and payment remain in the API-generated Shopify checkout to avoid duplicate or simulated orders.
+- Budget recommendations load live saleable Shopify variants server-side before AI calls and resolve model selections against that catalog with integer pack quantities and exact minor-unit budget checks; never accept AI prices or invented products.
