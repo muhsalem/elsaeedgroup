@@ -131,12 +131,12 @@ function Home() {
                   <h3 className="font-bold text-2xl mt-3 mb-2">{b.name}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">{b.desc}</p>
                   <span className="inline-flex items-center gap-1 text-primary font-medium text-sm">
-                    {b.url ? <>زور الموقع <ArrowLeft className="h-4 w-4" /></> : "قريباً"}
+                    {b.url ? <>{b.url === "/baqala" ? "تسوّق بقالة السعيد" : "زور الموقع"} <ArrowLeft className="h-4 w-4" /></> : "قريباً"}
                   </span>
                 </div>
               </Card>
             );
-            return b.url ? (
+            return b.url === "/baqala" ? <Link key={b.name} to="/baqala">{inner}</Link> : b.url ? (
               <a key={b.name} href={b.url} target="_blank" rel="noopener noreferrer">{inner}</a>
             ) : (
               <div key={b.name}>{inner}</div>

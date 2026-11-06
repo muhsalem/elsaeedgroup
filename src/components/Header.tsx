@@ -6,6 +6,7 @@ import { Wheat } from "lucide-react";
 const navLinks = [
   { to: "/", label: "الرئيسية" },
   { to: "/products", label: "المنتجات" },
+  { to: "/baqala", label: "بقالة السعيد" },
   { to: "/supply", label: "خدمة التوريد" },
   { to: "/about", label: "من نحن" },
   { to: "/faq", label: "الأسئلة" },
@@ -23,7 +24,7 @@ export function Header() {
           <span className="font-display text-xl font-bold text-primary">بركة</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-5 text-sm font-medium">
           {navLinks.map((l) => (
             <Link
               key={l.to}
