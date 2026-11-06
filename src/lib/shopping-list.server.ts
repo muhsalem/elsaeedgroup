@@ -86,8 +86,8 @@ export async function handleShoppingList(request: Request) {
           if (input.budget !== undefined) send({ type: "budget-complete", result: validateBudgetSelection(output, catalog, input.budget) });
           else send({ type: "complete", list: validateShoppingList(output) });
         }
-      } catch (error) {
-        if (!request.signal.aborted) send({ type: "error", error: upstreamStatus !== 200 ? upstreamMessage : error instanceof Error && input.budget !== undefined ? error.message : "تعذر إعداد قائمة صالحة لهذا الطلب؛ لم يتم تغيير احتياجاتك" });
+      } catch {
+        if (!request.signal.aborted) send({ type: "error", error: upstreamStatus !== 200 ? upstreamMessage : "تعذر اعتماد قائمة مناسبة ضمن الميزانية والتفضيلات؛ لم يتم شراء أي منتجات" });
       } finally { resolveHeaders(); controller.close(); }
     },
   });

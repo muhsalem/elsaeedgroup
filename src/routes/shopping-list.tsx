@@ -39,7 +39,7 @@ function ShoppingListPage() {
 
   async function generate(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = shoppingRequestSchema.safeParse({ needs, ...(budget ? { budget: Number(budget), preferences } : {}) });
+    const parsed = shoppingRequestSchema.safeParse({ needs, preferences, ...(budget ? { budget: Number(budget) } : {}) });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "راجع احتياجاتك"); return; }
     setBusy(true); setError(""); setStatus(""); setProgress(0);
     setBudgetResult(null); setList(null);
