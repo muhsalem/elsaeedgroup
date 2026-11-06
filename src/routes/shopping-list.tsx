@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { shoppingRequestSchema, validateShoppingList, type ShoppingList } from "@/lib/shopping-list";
+import { shoppingRequestSchema, validateShoppingList, type ShoppingList, type BudgetResult } from "@/lib/shopping-list";
 
 export const Route = createFileRoute("/shopping-list")({
   head: () => ({ meta: [
@@ -25,6 +25,9 @@ export const Route = createFileRoute("/shopping-list")({
 function ShoppingListPage() {
   const { user, loading } = useAuth();
   const [needs, setNeeds] = useState("");
+  const [budget, setBudget] = useState("");
+  const [preferences, setPreferences] = useState("");
+  const [budgetResult, setBudgetResult] = useState<BudgetResult | null>(null);
   const [list, setList] = useState<ShoppingList | null>(null);
   const [checked, setChecked] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -36,9 +39,10 @@ function ShoppingListPage() {
 
   async function generate(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = shoppingRequestSchema.safeParse({ needs });
+    const parsed = shoppingRequestSchema.safeParse({ needs, ...(budget ? { budget: Number(budget), preferences } : {}) });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "راجع احتياجاتك"); return; }
     setBusy(true); setError(""); setStatus(""); setProgress(0);
+    setBudgetResult(null); setList(null);
     const controller = new AbortController(); abort.current = controller;
     try {
       const { data } = await supabase.auth.getSession();
@@ -54,6 +58,7 @@ function ShoppingListPage() {
         if (event.type === "error") throw new Error(event.error);
         if (event.type === "partial") setProgress(event.list?.categories?.reduce((sum: number, c: { items?: unknown[] }) => sum + (c.items?.length ?? 0), 0) ?? 0);
         if (event.type === "complete") { setList(validateShoppingList(event.list)); setChecked([]); completed = true; }
+        if (event.type === "budget-complete") { setBudgetResult(event.result); completed = true; }
       };
       while (true) {
         const { done, value } = await reader.read();
@@ -92,8 +97,12 @@ function ShoppingListPage() {
     <form onSubmit={generate} className="space-y-4 border-b border-border pb-8">
       <Label htmlFor="shopping-needs" className="text-base">إيه احتياجات مطبخك؟</Label>
       <Textarea id="shopping-needs" value={needs} onChange={e => setNeeds(e.target.value)} maxLength={3000} disabled={busy} className="min-h-36 text-base" placeholder="مثلاً: محتاج فطار لأربع أشخاص لمدة أسبوع، و٥ كيلو أرز ولتر زيت، من غير مكسرات." />
+      <div className="grid md:grid-cols-[1fr_2fr] gap-4">
+        <div className="space-y-2"><Label htmlFor="shopping-budget">الميزانية بالجنيه المصري (اختياري)</Label><Input id="shopping-budget" type="number" min="0.01" max="1000000" step="0.01" value={budget} onChange={e => setBudget(e.target.value)} disabled={busy} placeholder="مثال: ٥٠٠" /></div>
+        <div className="space-y-2"><Label htmlFor="shopping-preferences">التفضيلات الغذائية والحساسيات</Label><Input id="shopping-preferences" maxLength={1500} value={preferences} onChange={e => setPreferences(e.target.value)} disabled={busy} placeholder="مثال: نباتي، بدون مكسرات" /></div>
+      </div>
       <div className="flex flex-wrap items-center gap-3">
-        {user ? <Button type="submit" size="lg" disabled={busy || !needs.trim()}><Sparkles />رتّب احتياجاتي</Button> : <Button asChild size="lg" disabled={loading}><Link to="/auth">تسجيل الدخول لإعداد القائمة</Link></Button>}
+        {user ? <Button type="submit" size="lg" disabled={busy || !needs.trim()}><Sparkles />{budget ? "اقترح مشتريات ضمن ميزانيتي" : "رتّب احتياجاتي"}</Button> : <Button asChild size="lg" disabled={loading}><Link to="/auth">تسجيل الدخول لإعداد القائمة</Link></Button>}
         {busy && <Button type="button" variant="outline" onClick={() => abort.current?.abort()}><Square />إيقاف</Button>}
         <span className="text-xs text-muted-foreground">{needs.length} / ٣٠٠٠</span>
       </div>
@@ -101,6 +110,17 @@ function ShoppingListPage() {
       {error && <p role="alert" className="text-destructive break-words">{error}</p>}
       {status && <p role="status" className="text-primary">{status}</p>}
     </form>
+    {budgetResult && <section className="py-8 space-y-5">
+      <h2 className="text-2xl">مشتريات مناسبة لميزانيتك</h2>
+      <div className="flex flex-wrap gap-6 border-y border-border py-4"><p>إجمالي المنتجات: <strong>{budgetResult.total.toFixed(2)} ج.م</strong></p><p>المتبقي: <strong>{budgetResult.remaining.toFixed(2)} ج.م</strong></p></div>
+      {budgetResult.notes && <p className="text-sm text-muted-foreground">{budgetResult.notes}</p>}
+      {budgetResult.items.map(item => <div key={item.id} className="flex flex-wrap justify-between gap-3 border-b border-border py-4">
+        <Link to="/product/$handle" params={{ handle: item.handle }} className="text-primary font-semibold">{item.name}</Link>
+        <p>{item.quantity} عبوة × {item.price.toFixed(2)} ج.م = {(item.quantity * item.price).toFixed(2)} ج.م</p>
+      </div>)}
+      <p className="text-sm text-muted-foreground">الأسعار والتوافر وقت إعداد القائمة؛ الشحن والضرائب غير محسوبة. راجع المكونات على العبوة للحساسيات.</p>
+      <Button asChild variant="outline"><Link to="/baqala">تسوّق المنتجات</Link></Button>
+    </section>}
     {list ? <div className="pt-8" aria-busy={busy}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl">{list.title}</h2><Button variant="outline" onClick={copy}><Copy />نسخ القائمة</Button></div>
       <p className="mb-6 text-sm text-muted-foreground">الكميات المعلّمة «مقترح» تقديرية. القائمة لا تضيف منتجات إلى سلة الشراء.</p>
@@ -118,6 +138,6 @@ function ShoppingListPage() {
         </section>)}
       </div>
       <Button asChild className="mt-8" variant="outline"><Link to="/products">تصفّح منتجات المتجر</Link></Button>
-    </div> : <div className="flex flex-col items-center gap-3 py-12 text-muted-foreground"><ClipboardList className="h-12 w-12" /><p>قائمتك في انتظار احتياجاتك</p></div>}
+    </div> : !budgetResult && <div className="flex flex-col items-center gap-3 py-12 text-muted-foreground"><ClipboardList className="h-12 w-12" /><p>قائمتك في انتظار احتياجاتك</p></div>}
   </section>;
 }
