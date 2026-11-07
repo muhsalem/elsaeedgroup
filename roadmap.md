@@ -1,5 +1,5 @@
 # Smart shopping list
-- [ ] Add three proposed family brands for monthly boxes, small-restaurant/cloud-kitchen supply, and homemade food.
+- [x] Add three proposed family brands for monthly boxes, small-restaurant/cloud-kitchen supply, and homemade food.
 - [x] Add budget/preferences recommendations and test catalog-only selections, totals and budget limits.
 - [ ] Verify a real AI budget recommendation: blocked by unavailable Shopify catalog and no registered auth user; requires store activation and user signup/sign-in.
 - [x] Add a dedicated Baqala Al Saeed catalog, link it from home, and clarify real Shopify checkout steps.
