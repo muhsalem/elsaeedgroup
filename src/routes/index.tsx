@@ -9,6 +9,9 @@ import { SISTER_BRANDS } from "@/lib/site-config";
 import sofraHero from "@/assets/sofra-hero.jpg.asset.json";
 import dukkanHero from "@/assets/dukkan-hero.jpg.asset.json";
 import taasatHero from "@/assets/taasat-hero.jpg";
+import weeklyBoxes from "@/assets/weekly-boxes.jpg";
+import kitchenSupply from "@/assets/kitchen-supply.jpg";
+import homeKitchen from "@/assets/home-kitchen.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -114,7 +117,7 @@ function Home() {
       <section className="container mx-auto px-4 py-12">
         <div className="text-right mb-8">
           <h2 className="text-3xl font-bold">علامات من عائلة بركة</h2>
-          <p className="text-muted-foreground mt-2">أربعة مشاريع متخصصة بنفس الجودة والثقة</p>
+          <p className="text-muted-foreground mt-2">أربع علامات وثلاث علامات مقترحة جديدة لعائلة بركة</p>
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
           {[
@@ -122,6 +125,9 @@ function Home() {
             { ...SISTER_BRANDS.dukkan, img: dukkanHero.url, tag: "متجر جبن متخصص", desc: "أجود أنواع الجبن والزيتون ومنتجات الفطار لحد باب بيتك." },
             { ...SISTER_BRANDS.taasat, img: taasatHero, tag: "مطعم طاسات جبنة", desc: "مطعم متخصص في طاسات الجبنة الساخنة — طاسة طازة على نار هادية وعيش محمّص طازة." },
             { ...SISTER_BRANDS.baqala, img: heroImg, tag: "متجر بقالة أونلاين", desc: "تسوّق احتياجات مطبخك من البقالة والمواد الغذائية أونلاين مع بقالة السعيد." },
+            { ...SISTER_BRANDS.boxes, img: weeklyBoxes, tag: "علامة مقترحة · اشتراكات شهرية", desc: "صندوق فاكهة أسبوعي، وصندوق خضار طازج، وصندوق إفطار صحي، وصندوق وجبات جاهزة للطهي ضمن اشتراكات شهرية." },
+            { ...SISTER_BRANDS.supply, img: kitchenSupply, tag: "علامة مقترحة · توريد للمطاعم", desc: "توريد مواد غذائية للمطاعم الصغيرة والمطابخ السحابية حسب احتياجات التشغيل والكميات المطلوبة." },
+            { ...SISTER_BRANDS.homemade, img: homeKitchen, tag: "علامة مقترحة · أكل بيتي", desc: "تجهيز أكل بيتي ووجبات منزلية للأفراد والعائلات." },
           ].map((b) => {
             const inner = (
               <Card className="overflow-hidden text-right border-border/60 hover:border-primary/40 transition-colors h-full">
