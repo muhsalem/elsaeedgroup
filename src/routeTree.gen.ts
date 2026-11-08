@@ -14,6 +14,8 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BaqalaRouteImport } from './routes/baqala'
+import { Route as BeitRouteImport } from './routes/beit'
+import { Route as BoxesRouteImport } from './routes/boxes'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -23,6 +25,7 @@ import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as ShoppingListRouteImport } from './routes/shopping-list'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupplyRouteImport } from './routes/supply'
+import { Route as TamweenRouteImport } from './routes/tamween'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -51,6 +54,16 @@ const AuthRoute = AuthRouteImport.update({
 const BaqalaRoute = BaqalaRouteImport.update({
   id: '/baqala',
   path: '/baqala',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeitRoute = BeitRouteImport.update({
+  id: '/beit',
+  path: '/beit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoxesRoute = BoxesRouteImport.update({
+  id: '/boxes',
+  path: '/boxes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -98,6 +111,11 @@ const SupplyRoute = SupplyRouteImport.update({
   path: '/supply',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TamweenRoute = TamweenRouteImport.update({
+  id: '/tamween',
+  path: '/tamween',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -129,6 +147,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/baqala': typeof BaqalaRoute
+  '/beit': typeof BeitRoute
+  '/boxes': typeof BoxesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
@@ -138,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
+  '/tamween': typeof TamweenRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -149,6 +170,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/baqala': typeof BaqalaRoute
+  '/beit': typeof BeitRoute
+  '/boxes': typeof BoxesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
@@ -158,6 +181,7 @@ export interface FileRoutesByTo {
   '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
+  '/tamween': typeof TamweenRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -171,6 +195,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/baqala': typeof BaqalaRoute
+  '/beit': typeof BeitRoute
+  '/boxes': typeof BoxesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
@@ -180,6 +206,7 @@ export interface FileRoutesById {
   '/shopping-list': typeof ShoppingListRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply': typeof SupplyRoute
+  '/tamween': typeof TamweenRoute
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -193,6 +220,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/baqala'
+    | '/beit'
+    | '/boxes'
     | '/contact'
     | '/faq'
     | '/privacy'
@@ -202,6 +231,7 @@ export interface FileRouteTypes {
     | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
+    | '/tamween'
     | '/terms'
     | '/account'
     | '/admin'
@@ -213,6 +243,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/baqala'
+    | '/beit'
+    | '/boxes'
     | '/contact'
     | '/faq'
     | '/privacy'
@@ -222,6 +254,7 @@ export interface FileRouteTypes {
     | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
+    | '/tamween'
     | '/terms'
     | '/account'
     | '/admin'
@@ -234,6 +267,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/baqala'
+    | '/beit'
+    | '/boxes'
     | '/contact'
     | '/faq'
     | '/privacy'
@@ -243,6 +278,7 @@ export interface FileRouteTypes {
     | '/shopping-list'
     | '/sitemap.xml'
     | '/supply'
+    | '/tamween'
     | '/terms'
     | '/_authenticated/account'
     | '/_authenticated/admin'
@@ -256,6 +292,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   BaqalaRoute: typeof BaqalaRoute
+  BeitRoute: typeof BeitRoute
+  BoxesRoute: typeof BoxesRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -265,6 +303,7 @@ export interface RootRouteChildren {
   ShoppingListRoute: typeof ShoppingListRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupplyRoute: typeof SupplyRoute
+  TamweenRoute: typeof TamweenRoute
   TermsRoute: typeof TermsRoute
   ApiShoppingListRoute: typeof ApiShoppingListRoute
   ProductHandleRoute: typeof ProductHandleRoute
@@ -305,6 +344,20 @@ declare module '@tanstack/react-router' {
       path: '/baqala'
       fullPath: '/baqala'
       preLoaderRoute: typeof BaqalaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beit': {
+      id: '/beit'
+      path: '/beit'
+      fullPath: '/beit'
+      preLoaderRoute: typeof BeitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boxes': {
+      id: '/boxes'
+      path: '/boxes'
+      fullPath: '/boxes'
+      preLoaderRoute: typeof BoxesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -370,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tamween': {
+      id: '/tamween'
+      path: '/tamween'
+      fullPath: '/tamween'
+      preLoaderRoute: typeof TamweenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -427,6 +487,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   BaqalaRoute: BaqalaRoute,
+  BeitRoute: BeitRoute,
+  BoxesRoute: BoxesRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   PrivacyRoute: PrivacyRoute,
@@ -436,6 +498,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShoppingListRoute: ShoppingListRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupplyRoute: SupplyRoute,
+  TamweenRoute: TamweenRoute,
   TermsRoute: TermsRoute,
   ApiShoppingListRoute: ApiShoppingListRoute,
   ProductHandleRoute: ProductHandleRoute,

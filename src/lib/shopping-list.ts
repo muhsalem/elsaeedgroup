@@ -4,6 +4,7 @@ export const shoppingRequestSchema = z.object({
   needs: z.string().trim().min(3, "اكتب احتياجاتك أولاً").max(3000, "اختصر احتياجاتك إلى ٣٠٠٠ حرف"),
   budget: z.number().finite().positive().max(1000000).optional(),
   preferences: z.string().trim().max(1500).optional(),
+  subscription: z.object({ familySize: z.number().int().min(1).max(30) }).strict().optional(),
 }).strict();
 
 export const shoppingListSchema = z.object({
@@ -24,6 +25,13 @@ export type ShoppingList = z.infer<typeof shoppingListSchema>;
 
 export type CatalogChoice = { id: string; name: string; handle: string; price: number; currency: string; description: string };
 export type BudgetResult = { items: Array<CatalogChoice & { quantity: number }>; total: number; remaining: number; currency: string; notes: string };
+
+export function validateBoxSelection(list: ShoppingList, catalog: CatalogChoice[]) {
+  const allowed = ["صندوق فاكهة", "صندوق خضار طازج", "صندوق إفطار صحي", "صندوق وجبات جاهزة للطهي"];
+  if (!allowed.includes(list.title)) throw new Error("تعذر تحديد نوع صندوق مناسب");
+  const result = validateBudgetSelection(list, catalog, Number.MAX_SAFE_INTEGER / 100);
+  return { ...result, boxKind: list.title };
+}
 
 export function validateBudgetSelection(list: ShoppingList, catalog: CatalogChoice[], budget: number): BudgetResult {
   const selected = new Map<string, CatalogChoice & { quantity: number }>();
