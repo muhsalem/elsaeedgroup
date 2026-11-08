@@ -1,4 +1,7 @@
 # Smart shopping list
+- [ ] Add usable Sندوق Baraka, Tamween Baraka and Beit Baraka pages with service request flows.
+- [ ] Add weekly box choices, family/diet preferences, requested delivery schedules and catalog-only AI box recommendations.
+- [ ] Extend restaurant/cloud-kitchen quote requests with quantities and supply dates; verify saved requests and recommendation availability.
 - [x] Add three proposed family brands for monthly boxes, small-restaurant/cloud-kitchen supply, and homemade food.
 - [x] Add budget/preferences recommendations and test catalog-only selections, totals and budget limits.
 - [ ] Verify a real AI budget recommendation: blocked by unavailable Shopify catalog and no registered auth user; requires store activation and user signup/sign-in.
