@@ -117,7 +117,7 @@ function Home() {
       <section className="container mx-auto px-4 py-12">
         <div className="text-right mb-8">
           <h2 className="text-3xl font-bold">علامات من عائلة بركة</h2>
-          <p className="text-muted-foreground mt-2">أربع علامات وثلاث علامات مقترحة جديدة لعائلة بركة</p>
+          <p className="text-muted-foreground mt-2">البقالة والاشتراكات والتوريد والأكل البيتي من عائلة بركة</p>
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
           {[
@@ -125,9 +125,9 @@ function Home() {
             { ...SISTER_BRANDS.dukkan, img: dukkanHero.url, tag: "متجر جبن متخصص", desc: "أجود أنواع الجبن والزيتون ومنتجات الفطار لحد باب بيتك." },
             { ...SISTER_BRANDS.taasat, img: taasatHero, tag: "مطعم طاسات جبنة", desc: "مطعم متخصص في طاسات الجبنة الساخنة — طاسة طازة على نار هادية وعيش محمّص طازة." },
             { ...SISTER_BRANDS.baqala, img: heroImg, tag: "متجر بقالة أونلاين", desc: "تسوّق احتياجات مطبخك من البقالة والمواد الغذائية أونلاين مع بقالة السعيد." },
-            { ...SISTER_BRANDS.boxes, img: weeklyBoxes, tag: "علامة مقترحة · اشتراكات شهرية", desc: "صندوق فاكهة أسبوعي، وصندوق خضار طازج، وصندوق إفطار صحي، وصندوق وجبات جاهزة للطهي ضمن اشتراكات شهرية." },
-            { ...SISTER_BRANDS.supply, img: kitchenSupply, tag: "علامة مقترحة · توريد للمطاعم", desc: "توريد مواد غذائية للمطاعم الصغيرة والمطابخ السحابية حسب احتياجات التشغيل والكميات المطلوبة." },
-            { ...SISTER_BRANDS.homemade, img: homeKitchen, tag: "علامة مقترحة · أكل بيتي", desc: "تجهيز أكل بيتي ووجبات منزلية للأفراد والعائلات." },
+            { ...SISTER_BRANDS.boxes, img: weeklyBoxes, tag: "اشتراكات أسبوعية وشهرية", desc: "صناديق فاكهة وخضار وإفطار صحي ووجبات جاهزة للطهي، مع اقتراح للأسرة وموعد توصيل مطلوب." },
+            { ...SISTER_BRANDS.supply, img: kitchenSupply, tag: "توريد للمطاعم", desc: "اطلب عرض سعر للمطاعم الصغيرة والمطابخ السحابية مع المنتجات والكميات ومواعيد التوريد." },
+            { ...SISTER_BRANDS.homemade, img: homeKitchen, tag: "أكل بيتي", desc: "اطلب وجبات منزلية للأفراد والعائلات بالكميات والتفضيلات وموعد التوصيل المطلوب." },
           ].map((b) => {
             const inner = (
               <Card className="overflow-hidden text-right border-border/60 hover:border-primary/40 transition-colors h-full">
@@ -137,12 +137,12 @@ function Home() {
                   <h3 className="font-bold text-2xl mt-3 mb-2">{b.name}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">{b.desc}</p>
                   <span className="inline-flex items-center gap-1 text-primary font-medium text-sm">
-                    {b.url ? <>{b.url === "/baqala" ? "تسوّق بقالة السعيد" : "زور الموقع"} <ArrowLeft className="h-4 w-4" /></> : "قريباً"}
+                    {b.url ? <>{b.url === "/baqala" ? "تسوّق بقالة السعيد" : b.url === "/boxes" ? "اختر اشتراكك" : b.url === "/tamween" ? "اطلب عرض سعر" : b.url === "/beit" ? "اطلب أكل بيتي" : "زور الموقع"} <ArrowLeft className="h-4 w-4" /></> : "قريباً"}
                   </span>
                 </div>
               </Card>
             );
-            return b.url === "/baqala" ? <Link key={b.name} to="/baqala">{inner}</Link> : b.url ? (
+            return b.url === "/boxes" ? <Link key={b.name} to="/boxes">{inner}</Link> : b.url === "/tamween" ? <Link key={b.name} to="/tamween">{inner}</Link> : b.url === "/beit" ? <Link key={b.name} to="/beit">{inner}</Link> : b.url === "/baqala" ? <Link key={b.name} to="/baqala">{inner}</Link> : b.url ? (
               <a key={b.name} href={b.url} target="_blank" rel="noopener noreferrer">{inner}</a>
             ) : (
               <div key={b.name}>{inner}</div>

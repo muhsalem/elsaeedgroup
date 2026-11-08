@@ -15,9 +15,9 @@ export const SISTER_BRANDS = {
   dukkan: { name: "دكان الجبنة", url: "" },
   taasat: { name: "مطعم بالجبنة", url: "" },
   baqala: { name: "بقالة السعيد", url: "/baqala" },
-  boxes: { name: "صندوق بركة", url: "" },
-  supply: { name: "تموين بركة", url: "" },
-  homemade: { name: "بيت بركة", url: "" },
+  boxes: { name: "صندوق بركة", url: "/boxes" },
+  supply: { name: "تموين بركة", url: "/tamween" },
+  homemade: { name: "بيت بركة", url: "/beit" },
 };
 
 export const whatsappLink = (msg = "مرحباً، أريد الاستفسار عن منتجاتكم") =>
