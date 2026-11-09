@@ -12,6 +12,8 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:title", content: "من نحن | بركة" },
       { property: "og:description", content: "تعرف على رحلتنا وقيمنا وخطوط أعمالنا الثلاثة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AboutPage,

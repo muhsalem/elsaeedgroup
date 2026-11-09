@@ -17,6 +17,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "تواصل مع فريق بركة لأي استفسار أو طلب توريد." },
       { property: "og:title", content: "تواصل معنا | بركة" },
       { property: "og:description", content: "نحن هنا للإجابة على استفساراتك." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContactPage,

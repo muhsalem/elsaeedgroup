@@ -6,6 +6,10 @@ export const Route = createFileRoute("/shipping")({
     meta: [
       { title: "سياسة الشحن والتوصيل | بركة" },
       { name: "description", content: "مدة التوصيل، تكلفة الشحن، والمناطق المغطاة لمتجر بركة." },
+      { property: "og:title", content: "سياسة الشحن والتوصيل | بركة" },
+      { property: "og:description", content: "مدة التوصيل، تكلفة الشحن، والمناطق المغطاة لمتجر بركة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ShippingPage,

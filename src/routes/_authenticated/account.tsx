@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 
 export const Route = createFileRoute("/_authenticated/account")({
   component: AccountPage,
-  head: () => ({ meta: [{ title: "حسابي | بركة" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "حسابي | بركة" }, { name: "description", content: "بيانات حسابك وعنوانك في بركة." }, { property: "og:title", content: "حسابي | بركة" }, { property: "og:description", content: "بيانات حسابك وعنوانك في بركة." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
 });
 
 function AccountPage() {

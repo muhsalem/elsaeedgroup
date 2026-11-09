@@ -6,6 +6,10 @@ export const Route = createFileRoute("/returns")({
     meta: [
       { title: "سياسة الاسترجاع والاستبدال | بركة" },
       { name: "description", content: "تعرّف على شروط استرجاع واستبدال المنتجات الغذائية من متجر بركة." },
+      { property: "og:title", content: "سياسة الاسترجاع والاستبدال | بركة" },
+      { property: "og:description", content: "تعرّف على شروط استرجاع واستبدال المنتجات الغذائية من متجر بركة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ReturnsPage,
