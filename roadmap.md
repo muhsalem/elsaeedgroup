@@ -1,13 +1,15 @@
 # Smart shopping list
-- [ ] Add usable Sندوق Baraka, Tamween Baraka and Beit Baraka pages with service request flows.
-- [ ] Add weekly box choices, family/diet preferences, requested delivery schedules and catalog-only AI box recommendations.
-- [ ] Extend restaurant/cloud-kitchen quote requests with quantities and supply dates; verify saved requests and recommendation availability.
+- [x] Add usable Sندوق Baraka, Tamween Baraka and Beit Baraka pages with service request flows.
+- [x] Add weekly box choices, family/diet preferences, requested delivery schedules and catalog-only AI box recommendations.
+- [x] Extend restaurant/cloud-kitchen quote requests with quantities and supply dates; verify saved requests.
+- [ ] Verify a real AI family box recommendation: blocked by unavailable Shopify catalog and no registered auth user; requires store activation and signup/sign-in.
 - [x] Add three proposed family brands for monthly boxes, small-restaurant/cloud-kitchen supply, and homemade food.
 - [x] Add budget/preferences recommendations and test catalog-only selections, totals and budget limits.
 - [ ] Verify a real AI budget recommendation: blocked by unavailable Shopify catalog and no registered auth user; requires store activation and user signup/sign-in.
 - [x] Add a dedicated Baqala Al Saeed catalog, link it from home, and clarify real Shopify checkout steps.
 - [ ] Verify real product additions and hosted checkout after the connected Shopify store's billing is activated (currently returns Payment required / Unavailable Shop).
 - [x] Update and verify the wholesale form with contact information and explicit product quantities.
-- [ ] Add secure AI categorization with suggested quantities and clear failure states.
-- [ ] Add an Arabic shopping-list page with editing and a homepage entry.
-- [ ] Verify a real generated list, input rules, and page metadata.
+- [x] Add secure AI categorization with suggested quantities and clear failure states.
+- [x] Add an Arabic shopping-list page with editing and a homepage entry.
+- [x] Verify input rules and content-page metadata.
+- [ ] Verify a real generated shopping list: requires a signed-up user to test the authenticated AI flow.
