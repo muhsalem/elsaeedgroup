@@ -44,6 +44,8 @@ export const Route = createFileRoute("/faq")({
       { property: "og:title", content: "الأسئلة الشائعة | بركة" },
       { property: "og:description", content: "كل ما تريد معرفته عن بركة قبل الطلب." },
       { property: "og:url", content: "/faq" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/faq" }],
     scripts: [

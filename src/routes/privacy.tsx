@@ -5,6 +5,10 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { title: "سياسة الخصوصية | بركة" },
       { name: "description", content: "كيف نجمع ونستخدم ونحمي بياناتك الشخصية في متجر بركة." },
+      { property: "og:title", content: "سياسة الخصوصية | بركة" },
+      { property: "og:description", content: "كيف نجمع ونستخدم ونحمي بياناتك الشخصية في متجر بركة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PrivacyPage,

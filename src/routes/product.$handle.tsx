@@ -16,6 +16,10 @@ export const Route = createFileRoute("/product/$handle")({
   head: ({ params }) => ({
     meta: [
       { title: `${params.handle} | بركة` },
+      { name: "description", content: `تفاصيل المنتج ${params.handle} وطلبه من متجر بركة.` },
+      { property: "og:title", content: `${params.handle} | بركة` },
+      { property: "og:description", content: `تفاصيل المنتج ${params.handle} في بركة.` },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "product" },
       { property: "og:url", content: `/product/${params.handle}` },
     ],

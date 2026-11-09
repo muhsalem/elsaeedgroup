@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
-  head: () => ({ meta: [{ title: "لوحة الإدارة | بركة" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "لوحة الإدارة | بركة" }, { name: "description", content: "متابعة طلبات الخدمات ورسائل العملاء في بركة." }, { property: "og:title", content: "لوحة الإدارة | بركة" }, { property: "og:description", content: "متابعة طلبات الخدمات ورسائل العملاء في بركة." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
 });
 
 const STATUS: Record<string, string> = { new: "جديد", in_progress: "قيد المتابعة", done: "تم" };

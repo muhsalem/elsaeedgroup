@@ -17,6 +17,8 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "تسجيل الدخول | بركة" },
       { property: "og:description", content: "حسابك في بركة للمواد الغذائية." },
       { name: "robots", content: "noindex" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });

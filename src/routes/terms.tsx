@@ -5,6 +5,10 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { title: "شروط الاستخدام | بركة" },
       { name: "description", content: "الشروط والأحكام الخاصة باستخدام متجر بركة وإتمام عمليات الشراء." },
+      { property: "og:title", content: "شروط الاستخدام | بركة" },
+      { property: "og:description", content: "الشروط والأحكام الخاصة باستخدام متجر بركة وإتمام عمليات الشراء." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TermsPage,
