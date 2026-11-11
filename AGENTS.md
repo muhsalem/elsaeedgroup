@@ -7,3 +7,4 @@
 - Budget recommendations load live saleable Shopify variants server-side before AI calls and resolve model selections against that catalog with integer pack quantities and exact minor-unit budget checks; never accept AI prices or invented products.
 - Service requests share client/server validation and save brand, quantities, recurrence and requested delivery details in the existing supply inbox; requests are provisional, not paid subscriptions or confirmed delivery bookings.
 - Family box recommendations reuse the authenticated shopping stream with an explicit subscription mode and catalog-resolved pack quantities; no catalogue means no model call or invented box contents.
+- Weekly meal plans use a dedicated authenticated stream and client-safe schema; validate all seven days, requested meal slots, exact pantry units and cumulative stock, and resolve every purchase to live catalog variants with whole-pack rounding to prevent invented ingredients and prices.
