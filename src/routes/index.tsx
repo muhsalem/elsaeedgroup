@@ -75,6 +75,9 @@ function Home() {
               <Button asChild size="lg" variant="secondary">
                 <Link to="/shopping-list">قائمة التسوق الذكية</Link>
               </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/meal-plan">خطة وجبات الأسبوع</Link>
+              </Button>
             </div>
           </div>
 

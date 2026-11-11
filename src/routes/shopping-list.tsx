@@ -93,7 +93,7 @@ function ShoppingListPage() {
   }
 
   return <section className="container mx-auto max-w-5xl px-4 py-10 md:py-14">
-    <div className="mb-8 flex items-center gap-3"><ClipboardList className="h-9 w-9 text-primary" /><h1 className="text-3xl md:text-4xl">قائمة التسوق الذكية</h1></div>
+    <div className="mb-8 flex flex-wrap items-center gap-3"><ClipboardList className="h-9 w-9 text-primary" /><h1 className="text-3xl md:text-4xl">قائمة التسوق الذكية</h1><Button asChild variant="outline"><Link to="/meal-plan">خطة وجبات الأسبوع</Link></Button></div>
     <form onSubmit={generate} className="space-y-4 border-b border-border pb-8">
       <Label htmlFor="shopping-needs" className="text-base">إيه احتياجات مطبخك؟</Label>
       <Textarea id="shopping-needs" value={needs} onChange={e => setNeeds(e.target.value)} maxLength={3000} disabled={busy} className="min-h-36 text-base" placeholder="مثلاً: محتاج فطار لأربع أشخاص لمدة أسبوع، و٥ كيلو أرز ولتر زيت، من غير مكسرات." />
