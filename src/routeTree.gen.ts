@@ -18,6 +18,7 @@ import { Route as BeitRouteImport } from './routes/beit'
 import { Route as BoxesRouteImport } from './routes/boxes'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as MealPlanRouteImport } from './routes/meal-plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ReturnsRouteImport } from './routes/returns'
@@ -29,6 +30,7 @@ import { Route as TamweenRouteImport } from './routes/tamween'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiMealPlanRouteImport } from './routes/api/meal-plan'
 import { Route as ApiShoppingListRouteImport } from './routes/api/shopping-list'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 
@@ -74,6 +76,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MealPlanRoute = MealPlanRouteImport.update({
+  id: '/meal-plan',
+  path: '/meal-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -131,6 +138,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiMealPlanRoute = ApiMealPlanRouteImport.update({
+  id: '/api/meal-plan',
+  path: '/api/meal-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiShoppingListRoute = ApiShoppingListRouteImport.update({
   id: '/api/shopping-list',
   path: '/api/shopping-list',
@@ -151,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/boxes': typeof BoxesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/meal-plan': typeof MealPlanRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
@@ -162,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/meal-plan': typeof ApiMealPlanRoute
   '/api/shopping-list': typeof ApiShoppingListRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -174,6 +188,7 @@ export interface FileRoutesByTo {
   '/boxes': typeof BoxesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/meal-plan': typeof MealPlanRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
@@ -185,6 +200,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/meal-plan': typeof ApiMealPlanRoute
   '/api/shopping-list': typeof ApiShoppingListRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -199,6 +215,7 @@ export interface FileRoutesById {
   '/boxes': typeof BoxesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/meal-plan': typeof MealPlanRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/returns': typeof ReturnsRoute
@@ -210,6 +227,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/api/meal-plan': typeof ApiMealPlanRoute
   '/api/shopping-list': typeof ApiShoppingListRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -224,6 +242,7 @@ export interface FileRouteTypes {
     | '/boxes'
     | '/contact'
     | '/faq'
+    | '/meal-plan'
     | '/privacy'
     | '/products'
     | '/returns'
@@ -235,6 +254,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/account'
     | '/admin'
+    | '/api/meal-plan'
     | '/api/shopping-list'
     | '/product/$handle'
   fileRoutesByTo: FileRoutesByTo
@@ -247,6 +267,7 @@ export interface FileRouteTypes {
     | '/boxes'
     | '/contact'
     | '/faq'
+    | '/meal-plan'
     | '/privacy'
     | '/products'
     | '/returns'
@@ -258,6 +279,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/account'
     | '/admin'
+    | '/api/meal-plan'
     | '/api/shopping-list'
     | '/product/$handle'
   id:
@@ -271,6 +293,7 @@ export interface FileRouteTypes {
     | '/boxes'
     | '/contact'
     | '/faq'
+    | '/meal-plan'
     | '/privacy'
     | '/products'
     | '/returns'
@@ -282,6 +305,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/api/meal-plan'
     | '/api/shopping-list'
     | '/product/$handle'
   fileRoutesById: FileRoutesById
@@ -296,6 +320,7 @@ export interface RootRouteChildren {
   BoxesRoute: typeof BoxesRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  MealPlanRoute: typeof MealPlanRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
   ReturnsRoute: typeof ReturnsRoute
@@ -305,6 +330,7 @@ export interface RootRouteChildren {
   SupplyRoute: typeof SupplyRoute
   TamweenRoute: typeof TamweenRoute
   TermsRoute: typeof TermsRoute
+  ApiMealPlanRoute: typeof ApiMealPlanRoute
   ApiShoppingListRoute: typeof ApiShoppingListRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
@@ -372,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meal-plan': {
+      id: '/meal-plan'
+      path: '/meal-plan'
+      fullPath: '/meal-plan'
+      preLoaderRoute: typeof MealPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -451,6 +484,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/meal-plan': {
+      id: '/api/meal-plan'
+      path: '/api/meal-plan'
+      fullPath: '/api/meal-plan'
+      preLoaderRoute: typeof ApiMealPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/shopping-list': {
       id: '/api/shopping-list'
       path: '/api/shopping-list'
@@ -491,6 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoxesRoute: BoxesRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  MealPlanRoute: MealPlanRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
   ReturnsRoute: ReturnsRoute,
@@ -500,6 +541,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupplyRoute: SupplyRoute,
   TamweenRoute: TamweenRoute,
   TermsRoute: TermsRoute,
+  ApiMealPlanRoute: ApiMealPlanRoute,
   ApiShoppingListRoute: ApiShoppingListRoute,
   ProductHandleRoute: ProductHandleRoute,
 }
