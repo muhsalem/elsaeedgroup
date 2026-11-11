@@ -1,0 +1,52 @@
+import { createOpenAI } from "@ai-sdk/openai";
+import { streamText, Output, type ModelMessage } from "ai";
+import { mealPlanSchema } from "../meal-plan";
+
+import {
+  createLovableAiGatewayRunIdFetch,
+  getLovableAiGatewayRunId,
+  withLovableAiGatewayRunIdHeader,
+} from "./run-id.server.ts";
+
+export function createMealResponsesCall(
+  request: Request,
+  config: { baseURL: string; apiKey: string; model: string; fetchWrapper: (fetcher: typeof fetch) => typeof fetch },
+  messages: ModelMessage[],
+  instructions?: string,
+) {
+  const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
+  const provider = createOpenAI({
+    baseURL: `${config.baseURL.replace(/\/+$/, "").replace(/\/v1$/, "")}/v1`,
+    apiKey: config.apiKey,
+    headers: { "Lovable-API-Key": config.apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+    fetch: config.fetchWrapper(runIdFetch.fetch),
+  });
+  const reasoning = config.model !== "openai/chat-latest";
+  const result = streamText({
+    model: provider.responses(config.model),
+    ...(instructions ? { system: instructions } : {}),
+    output: Output.object({ schema: mealPlanSchema }),
+    maxRetries: 0,
+    messages,
+    abortSignal: request.signal,
+    providerOptions: {
+      openai: {
+        store: false,
+        ...(reasoning
+          ? {
+              forceReasoning: true,
+              reasoningEffort: "low",
+              reasoningSummary: "auto",
+              include: ["reasoning.encrypted_content"],
+            }
+          : {}),
+      },
+    },
+  });
+  return {
+    result,
+    runIdFetch,
+    response: () =>
+      withLovableAiGatewayRunIdHeader(result.toUIMessageStreamResponse({ sendReasoning: true }), runIdFetch),
+  };
+}
