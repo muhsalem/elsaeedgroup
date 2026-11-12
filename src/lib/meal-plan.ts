@@ -9,6 +9,7 @@ export const mealRequestSchema = z.object({
   slots: z.array(z.enum(mealSlots)).min(1).max(3),
   requirements: z.string().trim().min(3).max(2000),
   preferences: z.string().trim().max(1500),
+  allergies: z.string().trim().max(1500).default(""),
 }).strict().superRefine((data, ctx) => {
   if (new Set(data.pantry.map(i => i.id)).size !== data.pantry.length || new Set(data.slots).size !== data.slots.length) ctx.addIssue({ code: "custom", message: "راجع الأصناف والوجبات المكررة" });
 });

@@ -9,3 +9,4 @@
 - Family box recommendations reuse the authenticated shopping stream with an explicit subscription mode and catalog-resolved pack quantities; no catalogue means no model call or invented box contents.
 - Weekly meal plans use a dedicated authenticated stream and client-safe schema; validate all seven days, requested meal slots, exact pantry units and cumulative stock, and resolve every purchase to live catalog variants with whole-pack rounding to prevent invented ingredients and prices.
 - Preserve meal-planner drafts in tab-scoped session storage before sign-in; use an allowlisted return destination and validate completed stream results before rendering to prevent lost inputs and unsafe redirects.
+- Treat meal-plan allergies as a separate strict constraint from dietary preferences, retaining backwards-compatible drafts; never present AI selection as an allergen-free guarantee because catalog descriptions are not certified label data.

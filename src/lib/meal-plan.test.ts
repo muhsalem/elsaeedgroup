@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { mealRequestSchema, validateMealPlan, validateMealResult, weekDays, type MealRequest } from "./meal-plan";
 
-const request: MealRequest = { pantry: [{ id: "home-rice", name: "أرز", quantity: 2, unit: "كيلو" }], familySize: 4, slots: ["غداء"], requirements: "غداء أسبوعي", preferences: "" };
+const request: MealRequest = { pantry: [{ id: "home-rice", name: "أرز", quantity: 2, unit: "كيلو" }], familySize: 4, slots: ["غداء"], requirements: "غداء أسبوعي", preferences: "", allergies: "" };
 const catalog = [{ id: "oil", name: "زيت", handle: "oil", price: 250, currency: "EGP", description: "زيت" }];
 const makePlan = () => ({ title: "خطة الأسبوع", notes: "", days: weekDays.map(day => ({ day, meals: [{ slot: "غداء", name: "أرز", preparation: "اطه الأرز بالماء والزيت", ingredients: [{ source: "pantry", id: "home-rice", quantity: 0.25, unit: "كيلو" }, { source: "catalog", id: "oil", quantity: 0.1, unit: "عبوة" }] }] })) });
 describe("weekly meal planning", () => {
+  it("preserves allergies separately from dietary preferences", () => {
+    const parsed = mealRequestSchema.parse({ ...request, allergies: "الحليب والفول السوداني", preferences: "نباتي" });
+    expect(parsed.allergies).toBe("الحليب والفول السوداني"); expect(parsed.preferences).toBe("نباتي");
+  });
+  it("accepts earlier drafts without allergy fields", () => { const { allergies, ...older } = request; expect(mealRequestSchema.parse(older).allergies).toBe(""); });
   it("allows shoppers without pantry stock", () => expect(mealRequestSchema.safeParse({ ...request, pantry: [] }).success).toBe(true));
   it("rejects a streamed total that differs from actual pack prices", () => { const result = validateMealPlan(makePlan(), request, catalog); expect(() => validateMealResult({ ...result, total: 1 }, request)).toThrow(); });
   it("validates a complete streamed result", () => { const result = validateMealPlan(makePlan(), request, catalog); expect(validateMealResult(result, request).total).toBe(250); });

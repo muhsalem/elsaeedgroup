@@ -14,9 +14,9 @@ import kitchenImage from "@/assets/home-kitchen.jpg";
 export const Route = createFileRoute("/meal-plan")({
   head: () => ({ meta: [
     { title: "خطة وجبات الأسبوع | بركة" },
-    { name: "description", content: "خطط وجبات أسبوعك من الموجود في البيت وقائمة مشتريات من منتجات بقالة السعيد المتاحة." },
+    { name: "description", content: "خطة وجبات أسبوعية تراعي حساسياتك وتفضيلاتك الغذائية مع قائمة مشتريات من منتجات بقالة السعيد المتاحة." },
     { property: "og:title", content: "خطة وجبات الأسبوع | بركة" },
-    { property: "og:description", content: "وجبات للأسرة تراعي احتياجاتك وكميات مطبخك وتفضيلاتك الغذائية." },
+    { property: "og:description", content: "وجبات للأسرة تراعي الحساسيات والتفضيلات الغذائية وكميات مطبخك من المنتجات المتاحة." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }), component: MealPlanner,
 });
@@ -29,6 +29,7 @@ function MealPlanner() {
   const [slots, setSlots] = useState<Array<typeof mealSlots[number]>>(["غداء"]);
   const [requirements, setRequirements] = useState("");
   const [preferences, setPreferences] = useState("");
+  const [allergies, setAllergies] = useState("");
   const [plan, setPlan] = useState<MealPlanResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -48,6 +49,7 @@ function MealPlanner() {
           nextId.current = 100;
           setFamilySize(String(parsed.data.familySize)); setSlots(parsed.data.slots);
           setRequirements(parsed.data.requirements); setPreferences(parsed.data.preferences);
+          setAllergies(parsed.data.allergies);
         }
       }
     } catch { /* Storage can be unavailable in private browsing. */ }
@@ -56,15 +58,15 @@ function MealPlanner() {
   useEffect(() => {
     if (!draftReady) return;
     try {
-      const draft = { pantry: pantry.filter(i => i.name.trim() || i.quantity).map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences };
+      const draft = { pantry: pantry.filter(i => i.name.trim() || i.quantity).map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences, allergies };
       if (mealRequestSchema.safeParse(draft).success) sessionStorage.setItem("baraka-meal-draft", JSON.stringify(draft));
     } catch { /* Keep the form usable without storage. */ }
-  }, [draftReady, pantry, familySize, slots, requirements, preferences]);
+  }, [draftReady, pantry, familySize, slots, requirements, preferences, allergies]);
   useEffect(() => () => abort.current?.abort(), []);
 
   async function generate(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = mealRequestSchema.safeParse({ pantry: pantry.filter(i => i.name.trim() || i.quantity).map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences });
+    const parsed = mealRequestSchema.safeParse({ pantry: pantry.filter(i => i.name.trim() || i.quantity).map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences, allergies });
     if (!parsed.success) { setError("راجع أسماء الأصناف وكمياتها ووحداتها وعدد الأفراد، واكتب احتياجات الوجبات واختر نوع وجبة واحدًا على الأقل."); return; }
     setBusy(true); setError(""); setStatus(""); setProgress(0); setPlan(null); setChecked([]);
     const controller = new AbortController(); abort.current = controller;
@@ -128,7 +130,11 @@ function MealPlanner() {
           <fieldset><legend className="mb-3 text-sm font-medium">الوجبات المطلوبة يوميًا</legend><div className="flex flex-wrap gap-5">{mealSlots.map(slot => <Label key={slot} className="flex items-center gap-2"><Checkbox checked={slots.includes(slot)} onCheckedChange={value => { setPlan(null); setSlots(s => value ? [...s, slot] : s.filter(i => i !== slot)); }} />{slot}</Label>)}</div></fieldset>
         </div>
         <div className="space-y-2"><Label htmlFor="meal-needs">احتياجات وجباتك</Label><Textarea id="meal-needs" maxLength={2000} value={requirements} onChange={e => { setPlan(null); setRequirements(e.target.value); }} placeholder="مثال: غداء لأربع أشخاص طوال الأسبوع، وصفات مصرية سريعة ومتنوعة" /></div>
-        <div className="space-y-2"><Label htmlFor="meal-preferences">التفضيلات الغذائية والحساسيات</Label><Textarea id="meal-preferences" maxLength={1500} value={preferences} onChange={e => { setPlan(null); setPreferences(e.target.value); }} placeholder="مثال: نباتي، بدون مكسرات" /></div>
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="space-y-2"><Label htmlFor="meal-preferences">التفضيلات الغذائية</Label><Textarea id="meal-preferences" maxLength={1500} value={preferences} onChange={e => { setPlan(null); setPreferences(e.target.value); }} placeholder="مثال: نباتي، وجبات خفيفة، بدون لحوم" /></div>
+          <div className="space-y-2"><Label htmlFor="meal-allergies">الحساسيات الغذائية</Label><Textarea id="meal-allergies" maxLength={1500} value={allergies} onChange={e => { setPlan(null); setAllergies(e.target.value); }} placeholder="مثال: الحليب، البيض، الفول السوداني، السمسم، القمح" aria-describedby="meal-safety" /></div>
+        </div>
+        <p id="meal-safety" className="text-sm leading-relaxed text-muted-foreground">الخطة ليست توصية طبية أو ضمانًا لخلو الطعام من مسببات الحساسية. راجع المكونات وتحذيرات آثار الحساسية على كل عبوة؛ للحساسية الشديدة استشر مختصًا قبل الاعتماد على الخطة.</p>
       </fieldset>
       <div className="flex flex-wrap gap-3">{user ? <Button type="submit" size="lg" disabled={busy}><Sparkles />إعداد خطة الأسبوع</Button> : <Button asChild size="lg" disabled={loading}><Link to="/auth" search={{ returnTo: "/meal-plan" }}>تسجيل الدخول لإعداد الخطة</Link></Button>}{busy && <Button type="button" variant="outline" onClick={() => abort.current?.abort()}><Square />إيقاف</Button>}</div>
       {busy && <p role="status" className="flex items-center gap-2 text-primary"><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />{progress ? `جاري إعداد ${progress} من ٧ أيام…` : "جاري مراجعة المنتجات وإعداد الوجبات…"}</p>}
