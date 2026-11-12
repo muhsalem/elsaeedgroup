@@ -1,5 +1,6 @@
 # Smart shopping list
-- [ ] Add weekly meal planning using pantry quantities, meal needs and live catalog-only shopping; verify validation and the real generation flow.
+- [x] Add weekly meal planning using pantry quantities, meal needs and live catalog-only shopping; verify 17 validation tests, input editing, homepage navigation and mobile layout.
+- [ ] Verify a real AI weekly meal plan: blocked by Shopify catalog returning 402 Payment required and no registered auth user; requires store activation and signup/sign-in.
 - [x] Add usable Sندوق Baraka, Tamween Baraka and Beit Baraka pages with service request flows.
 - [x] Add weekly box choices, family/diet preferences, requested delivery schedules and catalog-only AI box recommendations.
 - [x] Extend restaurant/cloud-kitchen quote requests with quantities and supply dates; verify saved requests.
