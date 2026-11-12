@@ -7,8 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
+import { authReturnPath } from "@/lib/auth-return";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { returnTo?: ReturnType<typeof authReturnPath> } => ({ returnTo: authReturnPath(search.returnTo) }),
   component: AuthPage,
   head: () => ({
     meta: [
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
+  const { returnTo } = Route.useSearch();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
@@ -46,7 +49,7 @@ function AuthPage() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/account" });
+        navigate({ to: returnTo ?? "/account" });
       }
     } catch (err) {
       toast.error((err as Error).message);
@@ -58,7 +61,7 @@ function AuthPage() {
   const google = async () => {
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (r.error) toast.error("تعذر الدخول بجوجل");
-    else if (!r.redirected) navigate({ to: "/account" });
+    else if (!r.redirected) navigate({ to: returnTo ?? "/account" });
   };
 
   return (
@@ -88,13 +91,14 @@ function AuthPage() {
             {mode === "in" ? "دخول" : "إنشاء الحساب"}
           </Button>
         </form>
-        <button
+        <Button
           type="button"
+          variant="ghost"
           className="text-sm text-primary w-full"
           onClick={() => setMode(mode === "in" ? "up" : "in")}
         >
           {mode === "in" ? "ليس لديك حساب؟ أنشئ حساباً" : "لديك حساب؟ سجّل الدخول"}
-        </button>
+        </Button>
       </Card>
     </section>
   );
