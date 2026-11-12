@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { mealRequestSchema, mealSlots, type MealPlanResult } from "@/lib/meal-plan";
+import { mealRequestSchema, mealSlots, validateMealResult, type MealPlanResult } from "@/lib/meal-plan";
 import kitchenImage from "@/assets/home-kitchen.jpg";
 
 export const Route = createFileRoute("/meal-plan")({
@@ -36,11 +36,35 @@ function MealPlanner() {
   const [progress, setProgress] = useState(0);
   const [checked, setChecked] = useState<string[]>([]);
   const abort = useRef<AbortController | null>(null);
+  const [draftReady, setDraftReady] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("baraka-meal-draft");
+      if (raw) {
+        const saved = JSON.parse(raw);
+        const parsed = mealRequestSchema.safeParse(saved);
+        if (parsed.success) {
+          setPantry(parsed.data.pantry.map(i => ({ ...i, quantity: String(i.quantity) })));
+          nextId.current = 100;
+          setFamilySize(String(parsed.data.familySize)); setSlots(parsed.data.slots);
+          setRequirements(parsed.data.requirements); setPreferences(parsed.data.preferences);
+        }
+      }
+    } catch { /* Storage can be unavailable in private browsing. */ }
+    setDraftReady(true);
+  }, []);
+  useEffect(() => {
+    if (!draftReady) return;
+    try {
+      const draft = { pantry: pantry.filter(i => i.name.trim() || i.quantity).map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences };
+      if (mealRequestSchema.safeParse(draft).success) sessionStorage.setItem("baraka-meal-draft", JSON.stringify(draft));
+    } catch { /* Keep the form usable without storage. */ }
+  }, [draftReady, pantry, familySize, slots, requirements, preferences]);
   useEffect(() => () => abort.current?.abort(), []);
 
   async function generate(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = mealRequestSchema.safeParse({ pantry: pantry.map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences });
+    const parsed = mealRequestSchema.safeParse({ pantry: pantry.filter(i => i.name.trim() || i.quantity).map(i => ({ ...i, quantity: Number(i.quantity) })), familySize: Number(familySize), slots, requirements, preferences });
     if (!parsed.success) { setError("راجع أسماء الأصناف وكمياتها ووحداتها وعدد الأفراد، واكتب احتياجات الوجبات واختر نوع وجبة واحدًا على الأقل."); return; }
     setBusy(true); setError(""); setStatus(""); setProgress(0); setPlan(null); setChecked([]);
     const controller = new AbortController(); abort.current = controller;
@@ -58,7 +82,7 @@ function MealPlanner() {
         const event = JSON.parse(line);
         if (event.type === "error") throw new Error(event.error);
         if (event.type === "partial") setProgress(Math.min(7, event.plan?.days?.length ?? 0));
-        if (event.type === "complete") { setPlan(event.plan); complete = true; }
+        if (event.type === "complete") { setPlan(validateMealResult(event.plan, parsed.data)); complete = true; }
       };
       while (true) {
         const { done, value } = await reader.read();
@@ -96,9 +120,9 @@ function MealPlanner() {
           <Input aria-label={`الصنف ${index + 1}`} placeholder="اسم الصنف" maxLength={100} value={item.name} className="col-span-2 sm:col-span-1" onChange={e => { setPlan(null); setPantry(p => p.map(i => i.id === item.id ? { ...i, name: e.target.value } : i)); }} />
           <Input aria-label={`كمية الصنف ${index + 1}`} placeholder="الكمية" type="number" min="0.01" max="10000" step="any" value={item.quantity} onChange={e => { setPlan(null); setPantry(p => p.map(i => i.id === item.id ? { ...i, quantity: e.target.value } : i)); }} />
           <Input aria-label={`وحدة الصنف ${index + 1}`} placeholder="كيلو، لتر، قطعة" maxLength={30} value={item.unit} onChange={e => { setPlan(null); setPantry(p => p.map(i => i.id === item.id ? { ...i, unit: e.target.value } : i)); }} />
-          <Button type="button" variant="ghost" size="icon" className="col-start-3 row-start-1 sm:col-start-auto sm:row-start-auto" aria-label={`حذف الصنف ${index + 1}`} title="حذف الصنف" disabled={pantry.length === 1} onClick={() => { setPlan(null); setPantry(p => p.filter(i => i.id !== item.id)); }}><Trash2 /></Button>
+          <Button type="button" variant="ghost" size="icon" className="col-start-3 row-start-1 sm:col-start-auto sm:row-start-auto" aria-label={`حذف الصنف ${index + 1}`} title="حذف الصنف" onClick={() => { setPlan(null); setPantry(p => p.filter(i => i.id !== item.id)); }}><Trash2 /></Button>
         </div>)}
-        <Button type="button" variant="outline" disabled={pantry.length >= 40} onClick={() => setPantry(p => [...p, { id: `pantry-${nextId.current++}`, name: "", quantity: "", unit: "كيلو" }])}><Plus />إضافة صنف</Button>
+        <Button type="button" variant="outline" disabled={pantry.length >= 40} onClick={() => { setPlan(null); setPantry(p => [...p, { id: `pantry-${nextId.current++}`, name: "", quantity: "", unit: "كيلو" }]); }}><Plus />إضافة صنف</Button>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-2"><Label htmlFor="meal-family">عدد أفراد الأسرة</Label><Input id="meal-family" type="number" min="1" max="30" value={familySize} onChange={e => { setPlan(null); setFamilySize(e.target.value); }} /></div>
           <fieldset><legend className="mb-3 text-sm font-medium">الوجبات المطلوبة يوميًا</legend><div className="flex flex-wrap gap-5">{mealSlots.map(slot => <Label key={slot} className="flex items-center gap-2"><Checkbox checked={slots.includes(slot)} onCheckedChange={value => { setPlan(null); setSlots(s => value ? [...s, slot] : s.filter(i => i !== slot)); }} />{slot}</Label>)}</div></fieldset>
@@ -106,7 +130,7 @@ function MealPlanner() {
         <div className="space-y-2"><Label htmlFor="meal-needs">احتياجات وجباتك</Label><Textarea id="meal-needs" maxLength={2000} value={requirements} onChange={e => { setPlan(null); setRequirements(e.target.value); }} placeholder="مثال: غداء لأربع أشخاص طوال الأسبوع، وصفات مصرية سريعة ومتنوعة" /></div>
         <div className="space-y-2"><Label htmlFor="meal-preferences">التفضيلات الغذائية والحساسيات</Label><Textarea id="meal-preferences" maxLength={1500} value={preferences} onChange={e => { setPlan(null); setPreferences(e.target.value); }} placeholder="مثال: نباتي، بدون مكسرات" /></div>
       </fieldset>
-      <div className="flex flex-wrap gap-3">{user ? <Button type="submit" size="lg" disabled={busy}><Sparkles />إعداد خطة الأسبوع</Button> : <Button asChild size="lg" disabled={loading}><Link to="/auth">تسجيل الدخول لإعداد الخطة</Link></Button>}{busy && <Button type="button" variant="outline" onClick={() => abort.current?.abort()}><Square />إيقاف</Button>}</div>
+      <div className="flex flex-wrap gap-3">{user ? <Button type="submit" size="lg" disabled={busy}><Sparkles />إعداد خطة الأسبوع</Button> : <Button asChild size="lg" disabled={loading}><Link to="/auth" search={{ returnTo: "/meal-plan" }}>تسجيل الدخول لإعداد الخطة</Link></Button>}{busy && <Button type="button" variant="outline" onClick={() => abort.current?.abort()}><Square />إيقاف</Button>}</div>
       {busy && <p role="status" className="flex items-center gap-2 text-primary"><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />{progress ? `جاري إعداد ${progress} من ٧ أيام…` : "جاري مراجعة المنتجات وإعداد الوجبات…"}</p>}
       {error && <p role="alert" className="break-words text-destructive">{error}</p>}
       {status && <p role="status" className="text-primary">{status}</p>}
