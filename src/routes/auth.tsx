@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { authReturnPath } from "@/lib/auth-return";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({ returnTo: authReturnPath(search.returnTo) }),
+  validateSearch: (search: Record<string, unknown>): { returnTo?: ReturnType<typeof authReturnPath> } => ({ returnTo: authReturnPath(search.returnTo) }),
   component: AuthPage,
   head: () => ({
     meta: [
@@ -49,7 +49,7 @@ function AuthPage() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: returnTo });
+        navigate({ to: returnTo ?? "/account" });
       }
     } catch (err) {
       toast.error((err as Error).message);
@@ -61,7 +61,7 @@ function AuthPage() {
   const google = async () => {
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (r.error) toast.error("تعذر الدخول بجوجل");
-    else if (!r.redirected) navigate({ to: returnTo });
+    else if (!r.redirected) navigate({ to: returnTo ?? "/account" });
   };
 
   return (
