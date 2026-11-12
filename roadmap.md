@@ -1,4 +1,5 @@
 # Smart shopping list
+- [ ] Add dedicated allergy inputs and dietary preferences to weekly planning, pass strict constraints to AI and verify validation and draft restoration.
 - [x] Fix meal-plan input loss at sign-in, empty-pantry handling and client result validation; 13 tests pass and desktop/mobile draft restoration verified.
 - [x] Add weekly meal planning using pantry quantities, meal needs and live catalog-only shopping; verify 17 validation tests, input editing, homepage navigation and mobile layout.
 - [ ] Verify a real AI weekly meal plan: blocked by Shopify catalog returning 402 Payment required and no registered auth user; requires store activation and signup/sign-in.
