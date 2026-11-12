@@ -4,7 +4,7 @@ import type { CatalogChoice } from "./shopping-list";
 export const mealSlots = ["إفطار", "غداء", "عشاء"] as const;
 export const weekDays = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] as const;
 export const mealRequestSchema = z.object({
-  pantry: z.array(z.object({ id: z.string().min(1), name: z.string().trim().min(1).max(100), quantity: z.number().finite().positive().max(10000), unit: z.string().trim().min(1).max(30) }).strict()).min(1).max(40),
+  pantry: z.array(z.object({ id: z.string().min(1), name: z.string().trim().min(1).max(100), quantity: z.number().finite().positive().max(10000), unit: z.string().trim().min(1).max(30) }).strict()).max(40),
   familySize: z.number().int().min(1).max(30),
   slots: z.array(z.enum(mealSlots)).min(1).max(3),
   requirements: z.string().trim().min(3).max(2000),
@@ -59,3 +59,14 @@ export function validateMealPlan(input: unknown, request: MealRequest, catalog: 
   return { ...plan, days, items, total };
 }
 export type MealPlanResult = ReturnType<typeof validateMealPlan>;
+
+export function validateMealResult(input: unknown, request: MealRequest): MealPlanResult {
+  const result = z.object({
+    items: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), handle: z.string().min(1), price: z.number().finite().positive(), currency: z.literal("EGP"), description: z.string(), quantity: z.number().int().positive().max(10000) })),
+    total: z.number().finite().nonnegative(),
+  }).passthrough().parse(input);
+  if (new Set(result.items.map(i => i.id)).size !== result.items.length) throw new Error("قائمة مشتريات مكررة");
+  const validated = validateMealPlan(input && typeof input === "object" ? (({ items, total, ...plan }) => plan)(input as Record<string, unknown>) : input, request, result.items);
+  if (validated.total !== result.total || validated.items.length !== result.items.length || validated.items.some(i => result.items.find(p => p.id === i.id)?.quantity !== i.quantity)) throw new Error("إجمالي المشتريات أو الكميات غير متطابق");
+  return validated;
+}
