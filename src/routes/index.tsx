@@ -6,7 +6,6 @@ import heroImg from "@/assets/hero-grocery.jpg";
 import { TrustBadges } from "@/components/TrustBadges";
 import { Truck, ShieldCheck, Sprout, PhoneCall, ArrowLeft } from "lucide-react";
 import { SISTER_BRANDS } from "@/lib/site-config";
-import sofraHero from "@/assets/sofra-hero.jpg.asset.json";
 import dukkanHero from "@/assets/dukkan-hero.jpg.asset.json";
 import taasatHero from "@/assets/taasat-hero.jpg";
 import weeklyBoxes from "@/assets/weekly-boxes.jpg";
@@ -124,12 +123,11 @@ function Home() {
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
           {[
-            { ...SISTER_BRANDS.sofra, img: sofraHero.url, tag: "صناديق وجبات", desc: "صناديق وجبات مصرية بمقادير مظبوطة ووصفات سهلة — اطبخ من غير ما تحتار." },
+            { ...SISTER_BRANDS.sofra, img: weeklyBoxes, tag: "صناديق واشتراكات الأسرة", desc: "صناديق فاكهة وخضار وإفطار صحي ووجبات جاهزة للطهي، باشتراك أسبوعي أو شهري واقتراح يناسب الأسرة." },
             { ...SISTER_BRANDS.dukkan, img: dukkanHero.url, tag: "متجر جبن متخصص", desc: "أجود أنواع الجبن والزيتون ومنتجات الفطار لحد باب بيتك." },
             { ...SISTER_BRANDS.taasat, img: taasatHero, tag: "مطعم طاسات جبنة", desc: "مطعم متخصص في طاسات الجبنة الساخنة — طاسة طازة على نار هادية وعيش محمّص طازة." },
             { ...SISTER_BRANDS.baqala, img: heroImg, tag: "متجر بقالة أونلاين", desc: "تسوّق احتياجات مطبخك من البقالة والمواد الغذائية أونلاين مع بقالة السعيد." },
-            { ...SISTER_BRANDS.boxes, img: weeklyBoxes, tag: "اشتراكات أسبوعية وشهرية", desc: "صناديق فاكهة وخضار وإفطار صحي ووجبات جاهزة للطهي، مع اقتراح للأسرة وموعد توصيل مطلوب." },
-            { ...SISTER_BRANDS.supply, img: kitchenSupply, tag: "توريد للمطاعم", desc: "اطلب عرض سعر للمطاعم الصغيرة والمطابخ السحابية مع المنتجات والكميات ومواعيد التوريد." },
+            { ...SISTER_BRANDS.supply, img: kitchenSupply, tag: "توريدات غذائية للمنشآت", desc: "توريد للمطاعم والمطابخ السحابية والشركات والمؤسسات، مع طلب عرض سعر بالمنتجات والكميات ومواعيد التوريد." },
             { ...SISTER_BRANDS.homemade, img: homeKitchen, tag: "أكل بيتي", desc: "اطلب وجبات منزلية للأفراد والعائلات بالكميات والتفضيلات وموعد التوصيل المطلوب." },
           ].map((b) => {
             const inner = (
