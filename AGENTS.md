@@ -4,6 +4,7 @@
 - Wholesale requests use a shared validation schema and a public insert-only server function; serialize requested items into existing request details so the admin inbox retains all quantities without changing historical records.
 - The Baqala storefront reuses the connected Shopify catalog and cart; delivery and payment remain in the API-generated Shopify checkout to avoid duplicate or simulated orders.
 - Keep sister-brand names and destinations in the shared site configuration; homepage cards reuse them and show unavailable destinations as coming soon rather than creating placeholder links.
+- Brand consolidation reuses existing service URLs and service identifiers so saved requests remain compatible; page headings, navigation and new request labels read current names from shared configuration.
 - Budget recommendations load live saleable Shopify variants server-side before AI calls and resolve model selections against that catalog with integer pack quantities and exact minor-unit budget checks; never accept AI prices or invented products.
 - Service requests share client/server validation and save brand, quantities, recurrence and requested delivery details in the existing supply inbox; requests are provisional, not paid subscriptions or confirmed delivery bookings.
 - Family box recommendations reuse the authenticated shopping stream with an explicit subscription mode and catalog-resolved pack quantities; no catalogue means no model call or invented box contents.

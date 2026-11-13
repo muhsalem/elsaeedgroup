@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { supplyRequestSchema, formatSupplyDetails } from "./supply-request";
+import { SISTER_BRANDS } from "./site-config";
 
 export const boxKinds = ["صندوق فاكهة", "صندوق خضار طازج", "صندوق إفطار صحي", "صندوق وجبات جاهزة للطهي"] as const;
 export const requestedDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "اختر تاريخًا صحيحًا").refine(value => {
@@ -19,6 +20,6 @@ export const serviceRequestSchema = supplyRequestSchema.extend({
 });
 export type ServiceRequest = z.infer<typeof serviceRequestSchema>;
 export function formatServiceDetails(data: ServiceRequest) {
-  const brand = { boxes: "صندوق بركة", supply: "تموين بركة", homemade: "بيت بركة" }[data.service];
+  const brand = { boxes: SISTER_BRANDS.sofra.name, supply: SISTER_BRANDS.supply.name, homemade: SISTER_BRANDS.homemade.name }[data.service];
   return [`الخدمة: ${brand}`, `التكرار: ${data.frequency}`, `موعد مطلوب: ${data.deliveryDate} — ${data.deliveryWindow}`, `العنوان: ${data.address}`, ...(data.service === "supply" ? [] : [`عدد أفراد الأسرة: ${data.familySize}`, `التفضيلات الغذائية: ${data.preferences || "لم تُحدد"}`]), ...(data.service === "boxes" ? [`نوع الصندوق: ${data.boxKind}`] : []), formatSupplyDetails(data), "طلب مبدئي؛ السعر والموعد والتوافر بحاجة إلى تأكيد الفريق."].join("\n");
 }

@@ -11,13 +11,12 @@ export const SITE = {
 
 // مشاريع بركة الشقيقة — ضع رابط كل موقع بعد نشره
 export const SISTER_BRANDS = {
-  sofra: { name: "طبخة", url: "" },
+  sofra: { name: "طبخة", url: "/boxes" },
   dukkan: { name: "دكان الجبنة والزيتون", url: "" },
   taasat: { name: "مطعم بالجبنة", url: "" },
   baqala: { name: "بقالة السعيد", url: "/baqala" },
-  boxes: { name: "صندوق بركة", url: "/boxes" },
-  supply: { name: "تموين بركة", url: "/tamween" },
-  homemade: { name: "بيت بركة", url: "/beit" },
+  supply: { name: "إمداد للأغذية", url: "/tamween" },
+  homemade: { name: "أكل بيتي", url: "/beit" },
 };
 
 export const whatsappLink = (msg = "مرحباً، أريد الاستفسار عن منتجاتكم") =>

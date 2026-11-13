@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { boxKinds, deliveryWindows, serviceRequestSchema, type ServiceRequest } from "@/lib/service-request";
 import { supplyUnits } from "@/lib/supply-request";
 import { submitServiceRequest } from "@/lib/service-request.functions";
+import { SISTER_BRANDS } from "@/lib/site-config";
 
 export function ServiceOrderForm({ service, boxKind = boxKinds[0], familySize = 4, preferences = "", suggestedItems }: { service: ServiceRequest["service"]; boxKind?: ServiceRequest["boxKind"]; familySize?: number; preferences?: string; suggestedItems?: ServiceRequest["items"] }) {
   const [items, setItems] = useState(suggestedItems?.map(item => ({ ...item, quantity: String(item.quantity) })) ?? [{ name: "", quantity: "", unit: "كيلو" }]);
@@ -21,7 +22,7 @@ export function ServiceOrderForm({ service, boxKind = boxKinds[0], familySize = 
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (busy) return;
     const fd = new FormData(e.currentTarget);
-    const parsed = serviceRequestSchema.safeParse({ service, company: fd.get("company") || `${service === "boxes" ? "صندوق بركة" : "بيت بركة"} — ${fd.get("contact_name")}`, contact_name: fd.get("contact_name"), phone: fd.get("phone"), email: fd.get("email"), city: fd.get("city"), address: fd.get("address"), details: fd.get("details") || "", familySize: Number(fd.get("familySize") || familySize), preferences: fd.get("preferences") || preferences, boxKind, frequency, deliveryDate: fd.get("deliveryDate"), deliveryWindow: window, items: service === "boxes" && !suggestedItems ? [{ name: boxKind, quantity: 1, unit: "عبوة" }] : items.map(item => ({ ...item, quantity: Number(item.quantity) })) });
+    const parsed = serviceRequestSchema.safeParse({ service, company: fd.get("company") || `${service === "boxes" ? SISTER_BRANDS.sofra.name : SISTER_BRANDS.homemade.name} — ${fd.get("contact_name")}`, contact_name: fd.get("contact_name"), phone: fd.get("phone"), email: fd.get("email"), city: fd.get("city"), address: fd.get("address"), details: fd.get("details") || "", familySize: Number(fd.get("familySize") || familySize), preferences: fd.get("preferences") || preferences, boxKind, frequency, deliveryDate: fd.get("deliveryDate"), deliveryWindow: window, items: service === "boxes" && !suggestedItems ? [{ name: boxKind, quantity: 1, unit: "عبوة" }] : items.map(item => ({ ...item, quantity: Number(item.quantity) })) });
     setError(""); setSuccess(""); if (!parsed.success) { setError(parsed.error.issues[0]?.message || "راجع البيانات"); return; }
     setBusy(true);
     try { const result = await submit({ data: parsed.data }); if (result.ok) setSuccess(result.message); else setError(result.message); }
@@ -33,7 +34,7 @@ export function ServiceOrderForm({ service, boxKind = boxKinds[0], familySize = 
     <p className="text-sm text-muted-foreground">طلب مبدئي؛ تأكيد التوافر والسعر ومصاريف التوصيل والموعد قبل الاتفاق والدفع.</p>
     <fieldset disabled={busy} className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        {service === "supply" && <div className="sm:col-span-2 space-y-2"><Label htmlFor="company">اسم المطعم / المطبخ السحابي</Label><Input id="company" name="company" required maxLength={150} /></div>}
+        {service === "supply" && <div className="sm:col-span-2 space-y-2"><Label htmlFor="company">اسم المطعم / الشركة / المؤسسة / المطبخ السحابي</Label><Input id="company" name="company" required maxLength={150} /></div>}
         {[{ key: "contact_name", label: service === "supply" ? "اسم المسؤول" : "الاسم", type: "text", max: 100 }, { key: "phone", label: "رقم الموبايل", type: "tel", max: 25 }, { key: "email", label: "البريد الإلكتروني", type: "email", max: 255 }, { key: "city", label: "المدينة / المحافظة", type: "text", max: 150 }, { key: "address", label: "عنوان التوصيل", type: "text", max: 500 }].map(f => <div className="space-y-2" key={f.key}><Label htmlFor={f.key}>{f.label}</Label><Input id={f.key} name={f.key} type={f.type} maxLength={f.max} required /></div>)}
         {service !== "supply" && <><div className="space-y-2"><Label htmlFor="familySize">عدد أفراد الأسرة</Label><Input id="familySize" name="familySize" type="number" min={1} max={30} step={1} defaultValue={familySize} required /></div><div className="sm:col-span-2 space-y-2"><Label htmlFor="preferences">التفضيلات الغذائية والحساسيات</Label><Textarea id="preferences" name="preferences" defaultValue={preferences} maxLength={1500} /></div></>}
       </div>
