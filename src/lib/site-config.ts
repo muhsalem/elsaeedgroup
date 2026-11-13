@@ -12,7 +12,7 @@ export const SITE = {
 // مشاريع بركة الشقيقة — ضع رابط كل موقع بعد نشره
 export const SISTER_BRANDS = {
   sofra: { name: "طبخة", url: "" },
-  dukkan: { name: "دكان الجبنة", url: "" },
+  dukkan: { name: "دكان الجبنة والزيتون", url: "" },
   taasat: { name: "مطعم بالجبنة", url: "" },
   baqala: { name: "بقالة السعيد", url: "/baqala" },
   boxes: { name: "صندوق بركة", url: "/boxes" },
