@@ -1,5 +1,5 @@
 # Smart shopping list
-- [ ] Rename homemade and supply brands, consolidate subscription boxes under Tabkha and verify links and retained order options.
+- [x] Rename homemade and supply brands, consolidate subscription boxes under Tabkha; verify homepage links, all four box options, service forms and mobile layout; 8 service tests passed.
 - [x] Rename Dukkan Al Gebna to Dukkan Al Gebna wal Zaytoun across displayed brand references; homepage verified on mobile.
 - [x] Add dedicated allergy inputs and dietary preferences to weekly planning, pass strict constraints to AI and verify validation and draft restoration; 15 tests passed. Real generation remains blocked by the unavailable catalog and missing auth user below.
 - [x] Fix meal-plan input loss at sign-in, empty-pantry handling and client result validation; 13 tests pass and desktop/mobile draft restoration verified.
