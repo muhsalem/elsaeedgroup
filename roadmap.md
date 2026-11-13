@@ -1,4 +1,5 @@
 # Smart shopping list
+- [ ] Rename Dukkan Al Gebna to Dukkan Al Gebna wal Zaytoun across displayed brand references.
 - [ ] Add dedicated allergy inputs and dietary preferences to weekly planning, pass strict constraints to AI and verify validation and draft restoration.
 - [x] Fix meal-plan input loss at sign-in, empty-pantry handling and client result validation; 13 tests pass and desktop/mobile draft restoration verified.
 - [x] Add weekly meal planning using pantry quantities, meal needs and live catalog-only shopping; verify 17 validation tests, input editing, homepage navigation and mobile layout.
