@@ -21,7 +21,9 @@ export function Footer() {
           <h4 className="font-semibold mb-3">روابط سريعة</h4>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/products" className="hover:text-primary">المنتجات</Link></li>
-            <li><Link to="/supply" className="hover:text-primary">خدمة التوريد</Link></li>
+            <li><Link to="/tamween" className="hover:text-primary">إمداد للأغذية</Link></li>
+            <li><Link to="/boxes" className="hover:text-primary">طبخة — صناديق وأكل بيتي</Link></li>
+            <li><Link to="/partnerships" className="hover:text-primary">التوكيلات والفرنشايز</Link></li>
             <li><Link to="/about" className="hover:text-primary">من نحن</Link></li>
             <li><Link to="/contact" className="hover:text-primary">تواصل معنا</Link></li>
           </ul>
@@ -38,11 +40,7 @@ export function Footer() {
         </div>
         <div>
           <h4 className="font-semibold mb-3">تواصل معنا</h4>
-          <ul className="space-y-2 text-muted-foreground">
-            <li>{SITE.email}</li>
-            <li dir="ltr" className="text-right">{SITE.phoneDisplay}</li>
-            <li>{SITE.address}</li>
-          </ul>
+          {SITE.contactVerified ? <ul className="space-y-2 text-muted-foreground"><li>{SITE.email}</li><li dir="ltr" className="text-right">{SITE.phoneDisplay}</li><li>{SITE.address}</li></ul> : <Link to="/contact" className="text-primary">أرسل استفسارك لفريق بركة</Link>}
         </div>
       </div>
       <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
