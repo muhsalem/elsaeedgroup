@@ -1,5 +1,6 @@
 # Smart shopping list
 - [ ] Add agency/distribution and franchise inquiry paths, merge homemade meals into Tabkha, clarify brand roles and remove unsupported public claims; verify desktop/mobile and inquiry submission.
+- [ ] Reflect user's clarification: no agencies acquired yet; present agency/distribution as prospective cooperation, not existing representation.
 - [x] Rename homemade and supply brands, consolidate subscription boxes under Tabkha; verify homepage links, all four box options, service forms and mobile layout; 8 service tests passed.
 - [x] Rename Dukkan Al Gebna to Dukkan Al Gebna wal Zaytoun across displayed brand references; homepage verified on mobile.
 - [x] Add dedicated allergy inputs and dietary preferences to weekly planning, pass strict constraints to AI and verify validation and draft restoration; 15 tests passed. Real generation remains blocked by the unavailable catalog and missing auth user below.
