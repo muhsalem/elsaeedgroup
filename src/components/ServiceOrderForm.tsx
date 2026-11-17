@@ -30,7 +30,7 @@ export function ServiceOrderForm({ service, boxKind = boxKinds[0], familySize = 
   }
   if (success) return <div role="status" className="border-y border-border py-8 space-y-4"><CheckCircle2 className="text-primary h-8 w-8" /><p>{success}</p><Button variant="outline" onClick={() => setSuccess("")}>طلب جديد</Button></div>;
   return <form onSubmit={send} className="space-y-6">
-    <h2 className="text-2xl">{service === "supply" ? "طلب عرض سعر للتوريد" : service === "boxes" ? `طلب اشتراك — ${boxKind}` : "طلب أكل بيتي"}</h2>
+    <h2 className="text-2xl">{service === "supply" ? "طلب عرض سعر للتوريد" : service === "boxes" ? `طلب اشتراك — ${boxKind}` : "طبخة — طلب أكل بيتي مطهي"}</h2>
     <p className="text-sm text-muted-foreground">طلب مبدئي؛ تأكيد التوافر والسعر ومصاريف التوصيل والموعد قبل الاتفاق والدفع.</p>
     <fieldset disabled={busy} className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
