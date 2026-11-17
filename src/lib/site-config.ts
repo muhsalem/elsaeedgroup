@@ -7,6 +7,7 @@ export const SITE = {
   whatsapp: "201000000000", // رقم واتساب بدون + وبدون 00
   address: "القاهرة، مصر",
   url: "https://baraka-food.com", // سيتم تحديثه بعد ربط الدومين
+  contactVerified: false,
 };
 
 // مشاريع بركة الشقيقة — ضع رابط كل موقع بعد نشره
@@ -16,7 +17,7 @@ export const SISTER_BRANDS = {
   taasat: { name: "مطعم بالجبنة", url: "" },
   baqala: { name: "بقالة السعيد", url: "/baqala" },
   supply: { name: "إمداد للأغذية", url: "/tamween" },
-  homemade: { name: "أكل بيتي", url: "/beit" },
+  homemade: { name: "طبخة — أكل بيتي", url: "/boxes" },
 };
 
 export const whatsappLink = (msg = "مرحباً، أريد الاستفسار عن منتجاتكم") =>

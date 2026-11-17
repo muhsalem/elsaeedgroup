@@ -7,7 +7,9 @@ const navLinks = [
   { to: "/", label: "الرئيسية" },
   { to: "/products", label: "المنتجات" },
   { to: "/baqala", label: "بقالة السعيد" },
-  { to: "/supply", label: "خدمة التوريد" },
+  { to: "/tamween", label: "إمداد للأغذية" },
+  { to: "/boxes", label: "طبخة" },
+  { to: "/partnerships", label: "الشراكات والفرنشايز" },
   { to: "/about", label: "من نحن" },
   { to: "/faq", label: "الأسئلة" },
   { to: "/contact", label: "تواصل معنا" },
@@ -42,6 +44,7 @@ export function Header() {
           <CartDrawer />
         </div>
       </div>
+      <nav aria-label="التنقل" className="lg:hidden flex gap-4 overflow-x-auto whitespace-nowrap border-t border-border px-4 py-3 text-sm">{navLinks.map(l => <Link key={l.to} to={l.to} className="text-muted-foreground" activeProps={{ className: "text-primary" }}>{l.label}</Link>)}</nav>
     </header>
   );
 }

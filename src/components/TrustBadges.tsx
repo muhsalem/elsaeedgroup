@@ -1,10 +1,10 @@
 import { ShieldCheck, Truck, RotateCcw, Headphones } from "lucide-react";
 
 const badges = [
-  { icon: Truck, title: "شحن سريع", desc: "1-3 أيام عمل لكل المحافظات" },
-  { icon: ShieldCheck, title: "دفع آمن", desc: "بطاقة، محفظة، أو عند الاستلام" },
-  { icon: RotateCcw, title: "استرجاع سهل", desc: "خلال 48 ساعة من الاستلام" },
-  { icon: Headphones, title: "دعم على واتساب", desc: "من 9 صباحاً حتى 9 مساءً" },
+  { icon: Truck, title: "توصيل حسب المنطقة", desc: "التكلفة والموعد عند تأكيد الطلب" },
+  { icon: ShieldCheck, title: "إتمام شراء عبر المتجر", desc: "وسائل الدفع المتاحة تظهر عند الإتمام" },
+  { icon: RotateCcw, title: "سياسة للمرتجعات", desc: "بحسب حالة المنتج ونوعه" },
+  { icon: Headphones, title: "تواصل مع الفريق", desc: "استفسارات وطلبات عبر نموذج التواصل" },
 ];
 
 export function TrustBadges() {
