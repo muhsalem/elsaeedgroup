@@ -12,9 +12,9 @@ import { shoppingRequestSchema, validateShoppingList, type ShoppingList, type Bu
 
 export const Route = createFileRoute("/shopping-list")({
   head: () => ({ meta: [
-    { title: "قائمة التسوق الذكية | بركة" },
-    { name: "description", content: "حوّل احتياجات البقالة إلى قائمة تسوق مصنفة بكميات مقترحة مع بركة." },
-    { property: "og:title", content: "قائمة التسوق الذكية | بركة" },
+    { title: "قائمة التسوق الذكية | السعيد" },
+    { name: "description", content: "حوّل احتياجات البقالة إلى قائمة تسوق مصنفة بكميات مقترحة مع السعيد." },
+    { property: "og:title", content: "قائمة التسوق الذكية | السعيد" },
     { property: "og:description", content: "احتياجات مطبخك مرتبة في قائمة تسوق قابلة للتعديل." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },

@@ -4,9 +4,9 @@ import { ProductGrid } from "@/components/ProductGrid";
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
-      { title: "المنتجات | بركة" },
+      { title: "المنتجات | السعيد" },
       { name: "description", content: "تصفح كامل تشكيلتنا من المواد الغذائية الطازجة والجافة." },
-      { property: "og:title", content: "المنتجات | بركة" },
+      { property: "og:title", content: "المنتجات | السعيد" },
       { property: "og:description", content: "تشكيلة كاملة من البقالة الجافة والطازجة." },
       { property: "og:url", content: "/products" },
       { property: "og:type", content: "website" },

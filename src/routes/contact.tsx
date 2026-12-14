@@ -12,12 +12,12 @@ import { SITE } from "@/lib/site-config";
 import { formatCommercialInquiry, getInquiryTopic, inquiryTopics } from "@/lib/commercial-inquiry";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>) => ({ topic: getInquiryTopic(search.topic) }),
+  validateSearch: (search: Record<string, unknown>): { topic?: keyof typeof inquiryTopics } => { const topic = getInquiryTopic(search.topic); return topic ? { topic } : {}; },
   head: () => ({
     meta: [
-      { title: "تواصل معنا | بركة" },
-      { name: "description", content: "تواصل مع فريق بركة لأي استفسار أو طلب توريد." },
-      { property: "og:title", content: "تواصل معنا | بركة" },
+      { title: "تواصل معنا | السعيد" },
+      { name: "description", content: "تواصل مع فريق السعيد لأي استفسار أو طلب توريد." },
+      { property: "og:title", content: "تواصل معنا | السعيد" },
       { property: "og:description", content: "نحن هنا للإجابة على استفساراتك." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -20,7 +20,7 @@ function BaqalaPage() {
   return <section className="container mx-auto px-4 py-10 space-y-8">
     <div className="flex flex-wrap items-end justify-between gap-5 border-b border-border pb-7">
       <div className="space-y-3 text-right">
-        <Link to="/" className="text-sm text-muted-foreground">بركة / بقالة السعيد</Link>
+        <Link to="/" className="text-sm text-muted-foreground">السعيد / بقالة السعيد</Link>
         <h1 className="text-4xl font-bold flex items-center gap-3"><ShoppingBasket className="h-8 w-8 text-primary" />بقالة السعيد</h1>
         <p className="text-muted-foreground">البقالة والمواد الغذائية</p>
       </div>

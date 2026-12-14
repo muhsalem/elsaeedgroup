@@ -4,10 +4,10 @@ import { Truck, MapPin, Clock, CreditCard } from "lucide-react";
 export const Route = createFileRoute("/shipping")({
   head: () => ({
     meta: [
-      { title: "سياسة الشحن والتوصيل | بركة" },
-      { name: "description", content: "مدة التوصيل، تكلفة الشحن، والمناطق المغطاة لمتجر بركة." },
-      { property: "og:title", content: "سياسة الشحن والتوصيل | بركة" },
-      { property: "og:description", content: "مدة التوصيل، تكلفة الشحن، والمناطق المغطاة لمتجر بركة." },
+      { title: "سياسة الشحن والتوصيل | السعيد" },
+      { name: "description", content: "مدة التوصيل، تكلفة الشحن، والمناطق المغطاة لمتجر السعيد." },
+      { property: "og:title", content: "سياسة الشحن والتوصيل | السعيد" },
+      { property: "og:description", content: "مدة التوصيل، تكلفة الشحن، والمناطق المغطاة لمتجر السعيد." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -59,7 +59,7 @@ function ShippingPage() {
         </Section>
 
         <Section title="مشاكل التوصيل">
-          <p>إذا لم يصلك الطلب في الموعد المحدد، تواصل معنا فوراً على واتساب وسنحل المشكلة خلال 24 ساعة.</p>
+          <p>إذا لم يصلك الطلب في الموعد المحدد، تواصل معنا فوراً عبر صفحة «تواصل معنا» مع رقم الطلب لنتابع المشكلة.</p>
         </Section>
       </div>
     </section>

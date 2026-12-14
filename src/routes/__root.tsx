@@ -81,17 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "بركة | شركة مواد غذائية وتوريد" },
+      { title: "السعيد للأغذية | بقالة أونلاين وتوريد للمنشآت" },
       {
         name: "description",
         content:
-          "بركة لتوريد وبيع المواد الغذائية: متجر بقالة أونلاين، توريد جملة للمطاعم والفنادق ومتاجر التجزئة بأجود المنتجات.",
+          "السعيد للأغذية: بقالة السعيد أونلاين للأسر، والسعيد للتوريد للمطاعم والفنادق والشركات، وصناديق طبخة.",
       },
-      { name: "author", content: "بركة" },
-      { property: "og:title", content: "بركة | شركة مواد غذائية وتوريد" },
+      { name: "author", content: "السعيد للأغذية" },
+      { property: "og:title", content: "السعيد للأغذية | بقالة أونلاين وتوريد للمنشآت" },
       {
         property: "og:description",
-        content: "متجر بقالة أونلاين وخدمة توريد جملة بأجود المنتجات.",
+        content: "بقالة أونلاين للأسر وتوريد مواد غذائية للمنشآت.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -111,9 +111,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "بركة للمواد الغذائية",
+          name: "السعيد للأغذية",
           description:
-            "شركة مواد غذائية تقدم ثلاث خدمات: عربية طعام متنقلة، متجر أونلاين، وتوريد جملة للشركات.",
+            "شركة مواد غذائية: بقالة أونلاين، توريد للمنشآت، وصناديق اشتراك.",
           areaServed: "EG",
           address: { "@type": "PostalAddress", addressLocality: "القاهرة", addressCountry: "EG" },
         }),

@@ -4,10 +4,10 @@ import { RotateCcw, CheckCircle2, XCircle, Clock } from "lucide-react";
 export const Route = createFileRoute("/returns")({
   head: () => ({
     meta: [
-      { title: "سياسة الاسترجاع والاستبدال | بركة" },
-      { name: "description", content: "تعرّف على شروط استرجاع واستبدال المنتجات الغذائية من متجر بركة." },
-      { property: "og:title", content: "سياسة الاسترجاع والاستبدال | بركة" },
-      { property: "og:description", content: "تعرّف على شروط استرجاع واستبدال المنتجات الغذائية من متجر بركة." },
+      { title: "سياسة الاسترجاع والاستبدال | السعيد" },
+      { name: "description", content: "تعرّف على شروط استرجاع واستبدال المنتجات الغذائية من متجر السعيد." },
+      { property: "og:title", content: "سياسة الاسترجاع والاستبدال | السعيد" },
+      { property: "og:description", content: "تعرّف على شروط استرجاع واستبدال المنتجات الغذائية من متجر السعيد." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -63,7 +63,7 @@ function ReturnsPage() {
       <div className="mt-10 p-5 rounded-xl bg-secondary/50 border border-border">
         <h3 className="font-semibold mb-2">تواصل لطلب الاسترجاع</h3>
         <p className="text-sm text-muted-foreground">
-          واتساب: +20 100 000 0000 • بريد: returns@baraka.com
+          عبر صفحة «تواصل معنا» مع ذكر رقم الطلب
         </p>
       </div>
     </section>

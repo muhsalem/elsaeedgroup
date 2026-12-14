@@ -13,9 +13,9 @@ import kitchenImage from "@/assets/home-kitchen.jpg";
 
 export const Route = createFileRoute("/meal-plan")({
   head: () => ({ meta: [
-    { title: "خطة وجبات الأسبوع | بركة" },
+    { title: "خطة وجبات الأسبوع | السعيد" },
     { name: "description", content: "خطة وجبات أسبوعية تراعي حساسياتك وتفضيلاتك الغذائية مع قائمة مشتريات من منتجات بقالة السعيد المتاحة." },
-    { property: "og:title", content: "خطة وجبات الأسبوع | بركة" },
+    { property: "og:title", content: "خطة وجبات الأسبوع | السعيد" },
     { property: "og:description", content: "وجبات للأسرة تراعي الحساسيات والتفضيلات الغذائية وكميات مطبخك من المنتجات المتاحة." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }), component: MealPlanner,

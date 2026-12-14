@@ -15,10 +15,10 @@ export const Route = createFileRoute("/product/$handle")({
   component: ProductPage,
   head: ({ params }) => ({
     meta: [
-      { title: `${params.handle} | بركة` },
-      { name: "description", content: `تفاصيل المنتج ${params.handle} وطلبه من متجر بركة.` },
-      { property: "og:title", content: `${params.handle} | بركة` },
-      { property: "og:description", content: `تفاصيل المنتج ${params.handle} في بركة.` },
+      { title: `${params.handle} | السعيد` },
+      { name: "description", content: `تفاصيل المنتج ${params.handle} وطلبه من متجر السعيد.` },
+      { property: "og:title", content: `${params.handle} | السعيد` },
+      { property: "og:description", content: `تفاصيل المنتج ${params.handle} في السعيد.` },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "product" },
       { property: "og:url", content: `/product/${params.handle}` },
@@ -78,7 +78,7 @@ function ProductPage() {
       availability: variant?.availableForSale
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
-      url: `${SITE.url}/product/${handle}`,
+      url: SITE.url ? `${SITE.url}/product/${handle}` : undefined,
     },
   };
 
@@ -187,14 +187,13 @@ function ProductPage() {
           <ul className="list-disc pr-5 space-y-2 text-muted-foreground">
             <li>يُحفظ في مكان جاف وبارد بعيداً عن أشعة الشمس المباشرة.</li>
             <li>يُغلق جيداً بعد الفتح، ويفضّل نقله لعبوة محكمة.</li>
-            <li>تاريخ الإنتاج والصلاحية مدوّنان على العبوة، ونرسل دائماً أحدث تشغيلة متاحة.</li>
+            <li>تاريخ الإنتاج والصلاحية مدوّنان على العبوة.</li>
           </ul>
         </TabsContent>
         <TabsContent value="quality" className="text-right pt-4">
           <ul className="list-disc pr-5 space-y-2 text-muted-foreground">
-            <li>منتجات مطابقة للمواصفات المصرية ومن موردين معتمدين.</li>
+            <li>المكونات والبيانات الغذائية كما يدوّنها المورد على العبوة.</li>
             <li>قد يحتوي على آثار من مسببات الحساسية (قمح، مكسرات، سمسم، ألبان) — راجع العبوة.</li>
-            <li>نقل وتخزين في ظروف صحية للحفاظ على الجودة حتى باب بيتك.</li>
           </ul>
         </TabsContent>
       </Tabs>

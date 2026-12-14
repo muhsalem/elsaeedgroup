@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { CartDrawer } from "./CartDrawer";
 import { AccountButton } from "./AccountButton";
-import { Wheat } from "lucide-react";
+import { SISTER_BRANDS, SITE } from "@/lib/site-config";
 
 const navLinks = [
   { to: "/", label: "الرئيسية" },
   { to: "/products", label: "المنتجات" },
-  { to: "/baqala", label: "بقالة السعيد" },
-  { to: "/tamween", label: "إمداد للأغذية" },
-  { to: "/boxes", label: "طبخة" },
-  { to: "/partnerships", label: "الشراكات والفرنشايز" },
+  { to: "/baqala", label: SISTER_BRANDS.baqala.name },
+  { to: "/tamween", label: SISTER_BRANDS.supply.name },
+  { to: "/boxes", label: SISTER_BRANDS.sofra.name },
+  { to: "/partnerships", label: "الشراكات" },
   { to: "/about", label: "من نحن" },
   { to: "/faq", label: "الأسئلة" },
   { to: "/contact", label: "تواصل معنا" },
@@ -19,11 +19,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <Wheat className="h-5 w-5" />
-          </span>
-          <span className="font-display text-xl font-bold text-primary">بركة</span>
+        {/* شعار نصي مؤقت إلى حين تسليم الشعار المعتمد في دليل الهوية */}
+        <Link to="/" className="flex items-baseline gap-2" aria-label={SITE.legalName}>
+          <span className="font-display text-2xl font-extrabold text-primary">{SITE.name}</span>
+          <span className="hidden sm:inline text-xs font-medium text-muted-foreground">للأغذية</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-5 text-sm font-medium">

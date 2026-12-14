@@ -15,12 +15,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export const Route = createFileRoute("/supply")({
   head: () => ({
     meta: [
-      { title: "خدمة التوريد بالجملة | بركة" },
+      { title: "خدمة التوريد بالجملة | السعيد" },
       {
         name: "description",
         content: "واحد من ثلاثة خطوط أعمال: توريد مواد غذائية للمطاعم، الفنادق، ومتاجر التجزئة بأسعار جملة.",
       },
-      { property: "og:title", content: "خدمة التوريد بالجملة | بركة" },
+      { property: "og:title", content: "خدمة التوريد بالجملة | السعيد" },
       {
         property: "og:description",
         content: "اطلب عرض سعر للتوريد الجملة للمطاعم والفنادق والمتاجر.",
@@ -81,19 +81,18 @@ function SupplyPage() {
         <div className="container mx-auto px-4 py-16 text-right">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">خدمة التوريد بالجملة</h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            التوريد أحد ثلاثة خطوط أعمال بركة (عربية متنقلة · أونلاين · توريد). شريكك الموثوق
-            في توريد المواد الغذائية للمطاعم، الفنادق، الكافيهات، السوبر ماركت، والمؤسسات.
-            أسعار خاصة، توصيل منتظم، وعقود مرنة.
+            السعيد للتوريد: توريد المواد الغذائية للمطاعم والفنادق والكافيهات والسوبر ماركت والمؤسسات.
+            أرسل المنتجات والكميات والمواعيد المطلوبة، ونرد عليك بعرض سعر.
           </p>
         </div>
       </section>
 
       <section className="container mx-auto px-4 py-12 grid md:grid-cols-4 gap-4">
         {[
-          { icon: Percent, title: "أسعار جملة", desc: "خصومات على الكميات الكبيرة" },
-          { icon: HandshakeIcon, title: "عقود مرنة", desc: "اتفاقيات شهرية أو سنوية" },
-          { icon: FileCheck2, title: "فواتير ضريبية", desc: "كل المستندات الرسمية" },
-          { icon: Building2, title: "حساب مخصص", desc: "مدير حساب لكل عميل" },
+          { icon: Percent, title: "أسعار جملة", desc: "عرض سعر حسب المنتجات والكميات" },
+          { icon: HandshakeIcon, title: "توريد دوري", desc: "طلب لمرة واحدة أو بجدول متكرر" },
+          { icon: FileCheck2, title: "طلب مكتوب", desc: "تفاصيل طلبك محفوظة ومراجَعة" },
+          { icon: Building2, title: "للمنشآت", desc: "مطاعم، فنادق، شركات، ومطابخ سحابية" },
         ].map((f) => (
           <Card key={f.title} className="p-5 text-right border-border/60">
             <f.icon className="h-7 w-7 text-primary mb-3" />

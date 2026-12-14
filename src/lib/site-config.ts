@@ -1,22 +1,22 @@
-// معلومات التواصل المركزية — حدّث هذه القيم بأرقام بركة الحقيقية
+// معلومات التواصل المركزية — حدّث هذه القيم ببيانات السعيد الحقيقية ثم اجعل contactVerified = true
 export const SITE = {
-  name: "بركة",
-  legalName: "بركة للمواد الغذائية",
-  email: "info@baraka-food.com",
+  name: "السعيد",
+  legalName: "السعيد للأغذية",
+  email: "", // يُضاف بعد تفعيل نطاق الشركة
   phoneDisplay: "+20 100 000 0000",
   whatsapp: "201000000000", // رقم واتساب بدون + وبدون 00
   address: "القاهرة، مصر",
-  url: "https://baraka-food.com", // سيتم تحديثه بعد ربط الدومين
+  url: "", // يُضاف بعد ربط نطاق الشركة
   contactVerified: false,
 };
 
-// مشاريع بركة الشقيقة — ضع رابط كل موقع بعد نشره
+// خطوط أعمال السعيد — الرابط الفارغ يعني أن الخط غير مُطلق ولا يظهر في الصفحة الرئيسية
 export const SISTER_BRANDS = {
   sofra: { name: "طبخة", url: "/boxes" },
   dukkan: { name: "دكان الجبنة والزيتون", url: "" },
   taasat: { name: "مطعم بالجبنة", url: "" },
   baqala: { name: "بقالة السعيد", url: "/baqala" },
-  supply: { name: "إمداد للأغذية", url: "/tamween" },
+  supply: { name: "السعيد للتوريد", url: "/tamween" },
   homemade: { name: "طبخة — أكل بيتي", url: "/boxes" },
 };
 

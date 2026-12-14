@@ -14,10 +14,10 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول | بركة" },
-      { name: "description", content: "سجّل دخولك أو أنشئ حساباً في بركة لتتبع طلباتك وحفظ عنوانك." },
-      { property: "og:title", content: "تسجيل الدخول | بركة" },
-      { property: "og:description", content: "حسابك في بركة للمواد الغذائية." },
+      { title: "تسجيل الدخول | السعيد" },
+      { name: "description", content: "سجّل دخولك أو أنشئ حساباً في السعيد لتتبع طلباتك وحفظ عنوانك." },
+      { property: "og:title", content: "تسجيل الدخول | السعيد" },
+      { property: "og:description", content: "حسابك في السعيد للأغذية." },
       { name: "robots", content: "noindex" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
