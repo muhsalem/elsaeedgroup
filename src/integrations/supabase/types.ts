@@ -24,6 +24,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -54,6 +55,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -81,6 +83,7 @@ export type Database = {
           model: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           message: string
@@ -107,6 +110,7 @@ export type Database = {
           phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           company: string
@@ -137,6 +141,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
